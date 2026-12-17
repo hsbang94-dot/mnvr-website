@@ -90,8 +90,8 @@
 <body class="bg-pure text-ink selection:bg-ink selection:text-pure">
 
     <!-- Fixed 69px GNB (1.5x scaled from 46px) -->
-    <header class="fixed top-0 left-0 w-full z-40 bg-pure h-[69px]">
-        <div class="max-w-[1400px] mx-auto px-5 md:px-10 h-[69px] flex items-center justify-between">
+    <header id="site-header" class="fixed top-0 left-0 w-full z-40 bg-pure h-[69px]">
+        <div class="relative z-20 bg-pure max-w-[1400px] mx-auto px-5 md:px-10 h-[69px] flex items-center justify-between">
             <!-- Left Logo: Google Drive URL + Inline SVG Fallback (1.5x scaled) -->
             <button onclick="navigateTo('projects')" class="py-1.5" aria-label="Manoeuvre (MNVR) Home">
                 <img
@@ -122,16 +122,34 @@
             </nav>
 
             <!-- Mobile Menu Trigger (1.5x scaled) -->
-            <button onclick="toggleMobileMenu()" class="md:hidden p-2 -mr-2 text-ink" aria-label="Menu">
+            <button
+                id="mobile-menu-btn"
+                onclick="toggleMobileMenu()"
+                class="md:hidden p-2 -mr-2 text-ink"
+                aria-label="Menu"
+                aria-expanded="false"
+                aria-controls="mobile-menu"
+            >
                 <div class="w-6 flex flex-col gap-1.5">
-                    <span class="block h-[1.8px] w-full bg-ink"></span>
-                    <span class="block h-[1.8px] w-full bg-ink"></span>
+                    <span id="menu-bar-top" class="block h-[1.8px] w-full bg-ink origin-center transition-transform duration-200"></span>
+                    <span id="menu-bar-bottom" class="block h-[1.8px] w-full bg-ink origin-center transition-transform duration-200"></span>
                 </div>
             </button>
         </div>
 
+        <!-- Mobile Menu Backdrop Dim (Separates pure-white menu from white page body & handles outside tap) -->
+        <div
+            id="mobile-menu-backdrop"
+            onclick="closeMobileMenu()"
+            aria-hidden="true"
+            class="hidden md:hidden fixed inset-x-0 top-[69px] bottom-0 z-10 bg-ink/20"
+        ></div>
+
         <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden bg-pure px-5 py-6">
+        <div
+            id="mobile-menu"
+            class="hidden md:hidden relative z-20 bg-pure px-5 py-6 border-b border-ink/10 shadow-[0_12px_28px_-12px_rgba(26,26,26,0.14)]"
+        >
             <div class="flex flex-col gap-4 text-[13px] font-light text-secondary">
                 <button onclick="navigateTo('projects')" data-nav="projects" class="text-left hover:text-brand transition-colors">
                     Projects
@@ -160,21 +178,11 @@
             email: 'mnvradmin@mnvr.co.kr',
             instagram: 'https://www.instagram.com/mnvr.official/',
             licenseKr: '전문건설업 — 실내건축공사업',
-            clients: [
-                'Hyundai Motor Company',
-                'Hyundai Motorstudio',
-                'Hyundai E&C',
-                'Genesis',
-                'Kia',
-                'Jeonbuk Hyundai Motors FC',
-                'Innocean',
-                'Sampyo Group'
-            ],
             teams: [
                 '공간기획전략팀',
                 '디자인·설계팀',
-                '사인 / 환경 그래픽팀',
-                '시공기술팀'
+                '시공기술팀',
+                '사인 / 환경 그래픽팀'
             ]
         };
 
@@ -247,8 +255,9 @@
         /* =========================================================================
            PROJECTS DATA (GOOGLE DRIVE URLS)
            gallery block types:
-             - 'normal1' : 일반 1 — 1800*1200 가로형 고정 (3:2, 전체 폭)
-             - 'normal2' : 일반 2 — 1800*1800 정방형 고정 (1:1, 일반 1과 웹상 세로 높이 동일)
+             - 'normal1' : 일반 1 — 가로 1800 고정 / 세로 자유 (비율 자유, 전체 폭)
+             - 'normal2' : 일반 2 — 1800*1800 정방형 고정 (1:1, 태블릿·PC에서 전체 폭의 2/3)
+             - 'normal3' : 일반 3 — 가로 자유 / 세로 1800 고정 (비율 자유, 태블릿·PC에서 일반 2와 웹상 가로 길이 동일)
              - 'split'   : left + right — 1200*1800 세로형 2개 나란히 (2:3 × 2)
            ========================================================================= */
         const PROJECTS = [
@@ -285,7 +294,45 @@
                         src: 'https://drive.google.com/thumbnail?id=1PEOEwODy9YxVK-uRPJNVi0Z7WkV3zHK5&sz=w2200'
                     },
                     {
+                        type: 'normal3',
+                        src: 'https://drive.google.com/thumbnail?id=1M5Y06xeh5L3-8ZhlDRdGo3KQsx0T7PoM&sz=w2200'
+                    },
+                ]
+            },
+            {
+                id: 'test-project-2',
+                title: '2026 FIFA WorldCup 2',
+                shortTitle: 'FIFA 2026 2',
+                category: 'Brand Experience',
+                year: '2026',
+                featured: true,
+                hero: 'https://drive.google.com/thumbnail?id=1g61QpeAAJ4anK4Y_BPgTZQFByGQ-ylE7&sz=w2200',
+                thumb: 'https://drive.google.com/thumbnail?id=1waZNMul5Jy4E22u__qsVKcRlKsmd125h&sz=w1200',
+                storyKr: '테스트 프로젝트입니다.',
+                storyEn: 'This is a test project.',
+                specs: {
+                    Type: 'Brand Showcase',
+                    Brand: 'Hyundai',
+                    Client: 'INNOCEAN',
+                    Location: 'Hyundai Motorstudio Goyang',
+                    SOW: 'Space Planning & Design, Schematic Design, Design Development, Construction Design, Graphic Design, Production & Installation, Design & Installation Supervision'
+                },
+                gallery: [
+                    {
                         type: 'normal2',
+                        src: 'https://drive.google.com/thumbnail?id=16HFBE637b9urQz12TKBR7S6P8eYw7CRD&sz=w2200'
+                    },
+                    {
+                        type: 'split',
+                        left: 'https://drive.google.com/thumbnail?id=1WLA812I4xdTbLC4a4EOcnANCqqGYqsVB&sz=w2200',
+                        right: 'https://drive.google.com/thumbnail?id=1InSac5pfovDsaKEs7mO4kWKtzrwfXLV6&sz=w2200'
+                    },
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=1PEOEwODy9YxVK-uRPJNVi0Z7WkV3zHK5&sz=w2200'
+                    },
+                    {
+                        type: 'normal3',
                         src: 'https://drive.google.com/thumbnail?id=1M5Y06xeh5L3-8ZhlDRdGo3KQsx0T7PoM&sz=w2200'
                     },
                 ]
@@ -296,7 +343,11 @@
         const FEATURED_PROJECTS = PROJECTS.filter(p => p.featured);
 
         /* =========================================================================
-           APPLICATION STATE & NAVIGATION
+           APPLICATION STATE & SPA HASH ROUTING
+           Supported URLs:
+             - #projects (or empty hash) -> Main / Projects list
+             - #about                    -> About view
+             - #project/<id>             -> Project detail view
            ========================================================================= */
         const state = {
             route: 'projects',
@@ -305,35 +356,150 @@
             currentProjectId: null
         };
 
-        function closeMobileMenu() {
-            document.getElementById('mobile-menu').classList.add('hidden');
+        function setMobileMenuOpen(isOpen, { restoreFocus = false } = {}) {
+            const menu = document.getElementById('mobile-menu');
+            const backdrop = document.getElementById('mobile-menu-backdrop');
+            const btn = document.getElementById('mobile-menu-btn');
+            const barTop = document.getElementById('menu-bar-top');
+            const barBottom = document.getElementById('menu-bar-bottom');
+
+            menu.classList.toggle('hidden', !isOpen);
+            backdrop.classList.toggle('hidden', !isOpen);
+            btn.setAttribute('aria-expanded', String(isOpen));
+
+            barTop.classList.toggle('translate-y-[3.9px]', isOpen);
+            barTop.classList.toggle('rotate-45', isOpen);
+            barBottom.classList.toggle('-translate-y-[3.9px]', isOpen);
+            barBottom.classList.toggle('-rotate-45', isOpen);
+
+            if (!isOpen && restoreFocus) {
+                btn.focus();
+            }
+        }
+
+        function closeMobileMenu(options) {
+            const menu = document.getElementById('mobile-menu');
+            if (!menu.classList.contains('hidden')) {
+                setMobileMenuOpen(false, options);
+            }
         }
 
         function toggleMobileMenu() {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
+            const isHidden = document.getElementById('mobile-menu').classList.contains('hidden');
+            setMobileMenuOpen(isHidden);
+        }
+
+        function buildHash(route, projectId = null) {
+            if (route === 'about') return '#about';
+            if (route === 'detail' && projectId) return `#project/${encodeURIComponent(projectId)}`;
+            return '#projects';
+        }
+
+        function parseHash(rawHash = window.location.hash) {
+            const cleaned = String(rawHash || '').replace(/^#\/?/, '').trim();
+
+            if (!cleaned || cleaned === 'projects') {
+                return { route: 'projects', projectId: null, isFallback: false };
+            }
+
+            if (cleaned === 'about') {
+                return { route: 'about', projectId: null, isFallback: false };
+            }
+
+            if (cleaned.startsWith('project/')) {
+                const rawId = cleaned.slice('project/'.length);
+                let decodedId = rawId;
+                try {
+                    decodedId = decodeURIComponent(rawId);
+                } catch (_) {
+                    decodedId = rawId;
+                }
+                if (PROJECTS.some(p => p.id === decodedId)) {
+                    return { route: 'detail', projectId: decodedId, isFallback: false };
+                }
+            }
+
+            return { route: 'projects', projectId: null, isFallback: true };
+        }
+
+        function updateDocumentTitle() {
+            if (state.route === 'about') {
+                document.title = 'About — MNVR';
+                return;
+            }
+            if (state.route === 'detail' && state.currentProjectId) {
+                const project = PROJECTS.find(p => p.id === state.currentProjectId);
+                if (project) {
+                    document.title = `${project.title} — MNVR`;
+                    return;
+                }
+            }
+            document.title = 'MNVR — Manoeuvre';
         }
 
         function navigateTo(route, projectId = null) {
-            state.route = route;
-            if (route === 'detail' && projectId) {
-                state.currentProjectId = projectId;
-            }
+            const nextRoute = route === 'detail' && projectId && PROJECTS.some(p => p.id === projectId)
+                ? 'detail'
+                : (route === 'about' ? 'about' : 'projects');
+            const nextProjectId = nextRoute === 'detail' ? projectId : null;
+
             closeMobileMenu();
+
+            // Same route & project: avoid pushing a duplicate history entry
+            if (state.route === nextRoute && state.currentProjectId === nextProjectId) {
+                window.scrollTo({ top: 0, behavior: 'instant' });
+                return;
+            }
+
+            state.route = nextRoute;
+            state.currentProjectId = nextProjectId;
+
+            const targetHash = buildHash(nextRoute, nextProjectId);
+            if (window.location.hash !== targetHash) {
+                window.location.hash = targetHash;
+            }
+
             window.scrollTo({ top: 0, behavior: 'instant' });
+            render();
+        }
+
+        function syncRouteFromHash({ initial = false } = {}) {
+            const { route, projectId, isFallback } = parseHash();
+
+            if (isFallback && window.location.hash) {
+                try {
+                    history.replaceState(null, '', window.location.pathname + window.location.search);
+                } catch (_) {}
+            }
+
+            closeMobileMenu();
+
+            if (!initial && state.route === route && state.currentProjectId === projectId) {
+                return;
+            }
+
+            state.route = route;
+            state.currentProjectId = projectId;
+            if (!initial) {
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            }
             render();
         }
 
         function setCategory(category) {
             state.activeCategory = category;
-            document.getElementById('filter-bar').innerHTML = getFilterBarInner();
-            document.getElementById('archive-grid').innerHTML = getArchiveGridInner();
+            const filterBar = document.getElementById('filter-bar');
+            const archiveGrid = document.getElementById('archive-grid');
+            if (filterBar) filterBar.innerHTML = getFilterBarInner();
+            if (archiveGrid) archiveGrid.innerHTML = getArchiveGridInner();
         }
 
         function cycleFeatured(direction) {
             const total = FEATURED_PROJECTS.length;
             if (total <= 1) return;
             state.featuredIndex = (state.featuredIndex + direction + total) % total;
-            document.getElementById('featured-showcase').innerHTML = getFeaturedShowcaseInner();
+            const showcase = document.getElementById('featured-showcase');
+            if (showcase) showcase.innerHTML = getFeaturedShowcaseInner();
         }
 
         function render() {
@@ -346,6 +512,7 @@
                 root.innerHTML = getAboutTemplate();
             }
             updateNavIndicators();
+            updateDocumentTitle();
         }
 
         /* =========================================================================
@@ -365,6 +532,14 @@
 
         // 1. MAIN / PROJECTS VIEW
         function getProjectsMainTemplate() {
+            if (PROJECTS.length === 0) {
+                return `
+                    <div class="view-fade max-w-[1400px] mx-auto px-5 md:px-10 py-24 text-[13px] text-muted font-normal">
+                        등록된 프로젝트가 없습니다.
+                    </div>
+                `;
+            }
+
             return `
                 <div class="view-fade max-w-[1400px] mx-auto px-5 md:px-10">
                     <section id="featured-showcase">
@@ -386,7 +561,10 @@
 
         function getFeaturedShowcaseInner() {
             const current = FEATURED_PROJECTS[state.featuredIndex] || PROJECTS[0];
+            if (!current) return '';
+
             const showArrows = FEATURED_PROJECTS.length > 1;
+            const locationText = current.specs && current.specs.Location ? current.specs.Location : '';
 
             return `
                 <div class="showcase-fade w-full">
@@ -432,7 +610,7 @@
                         <div class="mt-1.5 flex flex-wrap items-center gap-4 text-[12px] font-normal text-muted">
                             <span>${current.category}</span>
                             <span>${current.year}</span>
-                            <span>${current.specs.Location}</span>
+                            ${locationText ? `<span>${locationText}</span>` : ''}
                         </div>
                     </div>
                 </div>
@@ -487,20 +665,28 @@
 
         // 2. PROJECT DETAIL VIEW
         function renderGalleryBlock(block, altText) {
+            if (!block) return '';
+
             // Backward compatibility if an array row is ever passed
             if (Array.isArray(block)) {
-                block = block.length === 2
-                    ? { type: 'split', left: block[0], right: block[1] }
-                    : { type: 'normal1', src: block[0] };
+                const validItems = block.map(v => String(v || '').trim()).filter(Boolean);
+                if (validItems.length === 0) return '';
+                block = validItems.length >= 2
+                    ? { type: 'split', left: validItems[0], right: validItems[1] }
+                    : { type: 'normal1', src: validItems[0] };
             }
 
             const blockType = String(block.type || 'normal1').toLowerCase();
 
             // left + right: 1200*1800 세로형 (2:3) × 2개
             if (blockType === 'split' || blockType === 'left+right') {
-                const pair = [block.left, block.right];
+                const pair = [block.left, block.right]
+                    .map(v => String(v || '').trim())
+                    .filter(Boolean);
+                if (pair.length === 0) return '';
+
                 return `
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-16 lg:gap-[104px]">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-20 lg:gap-[104px]">
                         ${pair.map(imgUrl => `
                             <div class="w-full aspect-[2/3] overflow-hidden">
                                 ${renderDriveImg({
@@ -516,12 +702,15 @@
                 `;
             }
 
-            // 일반 2: 1800*1800 정방형 (1:1) — w-2/3 적용으로 일반 1(w-full, 3:2)과 세로 높이(2/3 * W) 완벽 일치
+            const src = String(block.src || '').trim();
+            if (!src) return '';
+
+            // 일반 2: 1800*1800 정방형 고정 (1:1) — 모바일 전체 폭, 태블릿·PC(md 이상)에서 전체 폭의 2/3 가운데 정렬
             if (blockType === 'normal2' || blockType === '일반2' || blockType === 'square') {
                 return `
-                    <div class="w-2/3 mx-auto aspect-square overflow-hidden">
+                    <div class="w-full md:w-2/3 mx-auto aspect-square overflow-hidden">
                         ${renderDriveImg({
-                            src: block.src,
+                            src,
                             alt: altText,
                             size: 'w2200',
                             lazy: true,
@@ -531,25 +720,57 @@
                 `;
             }
 
-            // 일반 1 (기본): 1800*1200 가로형 고정 (3:2, 전체 폭)
+            // 일반 3: 가로 자유 / 세로 1800 고정 — 비율 자유, 태블릿·PC(md 이상)에서 일반 2와 웹상 가로 길이 동일(w-2/3 가운데 정렬)
+            if (blockType === 'normal3' || blockType === '일반3') {
+                return `
+                    <div class="w-full md:w-2/3 mx-auto overflow-hidden">
+                        ${renderDriveImg({
+                            src,
+                            alt: altText,
+                            size: 'w2200',
+                            lazy: true,
+                            className: 'w-full h-auto block'
+                        })}
+                    </div>
+                `;
+            }
+
+            // 일반 1 (기본): 가로 1800 고정 / 세로 자유 — 비율 고정 없이 전체 폭(w-full) 유지, 원본 비례대로 세로 자동 조절
             return `
-                <div class="w-full aspect-[3/2] overflow-hidden">
+                <div class="w-full overflow-hidden">
                     ${renderDriveImg({
-                        src: block.src,
+                        src,
                         alt: altText,
                         size: 'w2200',
                         lazy: true,
-                        className: 'w-full h-full object-cover block'
+                        className: 'w-full h-auto block'
                     })}
                 </div>
             `;
         }
+
         function getDetailTemplate(projectId) {
+            if (PROJECTS.length === 0) {
+                return `
+                    <article class="view-fade max-w-[1400px] mx-auto px-5 md:px-10 pt-4 pb-8">
+                        <div class="mb-6">
+                            <button onclick="navigateTo('projects')" class="text-[12px] text-secondary hover:text-brand transition-colors duration-200">
+                                ← Projects
+                            </button>
+                        </div>
+                        <p class="py-16 text-[13px] text-muted font-normal">등록된 프로젝트가 없습니다.</p>
+                    </article>
+                `;
+            }
+
             const index = PROJECTS.findIndex(p => p.id === projectId);
             const currentIdx = index >= 0 ? index : 0;
             const project = PROJECTS[currentIdx];
+            const hasMultipleProjects = PROJECTS.length > 1;
             const prevProject = PROJECTS[(currentIdx - 1 + PROJECTS.length) % PROJECTS.length];
             const nextProject = PROJECTS[(currentIdx + 1) % PROJECTS.length];
+            const specsEntries = Object.entries(project.specs || {});
+            const galleryBlocks = Array.isArray(project.gallery) ? project.gallery : [];
 
             return `
                 <article class="view-fade max-w-[1400px] mx-auto px-5 md:px-10 pt-4 pb-8">
@@ -579,7 +800,7 @@
                         </div>
 
                         <div class="mt-14 md:mt-16 max-w-[352px] space-y-2.5 text-[13px]">
-                            ${Object.entries(project.specs).map(([key, value]) => `
+                            ${specsEntries.map(([key, value]) => `
                                 <div class="grid grid-cols-[110px_1fr] gap-4 leading-[1.6]">
                                     <span class="text-secondary font-normal">${key}</span>
                                     <span class="text-ink font-normal break-keep">${value}</span>
@@ -589,19 +810,23 @@
                     </section>
 
                     <section class="space-y-16 md:space-y-20 lg:space-y-[104px]">
-                        ${project.gallery.map(block => renderGalleryBlock(block, project.shortTitle)).join('')}
+                        ${galleryBlocks.map(block => renderGalleryBlock(block, project.shortTitle)).join('')}
                     </section>
 
-                    <nav class="mt-24 md:mt-32 flex items-center justify-between text-[12px] font-normal">
-                        <button onclick="navigateTo('detail', '${prevProject.id}')" class="text-ink hover:text-brand transition-colors py-2">
-                            ← Prev Project
-                        </button>
+                    <nav class="mt-24 md:mt-32 flex items-center ${hasMultipleProjects ? 'justify-between' : 'justify-center'} text-[12px] font-normal">
+                        ${hasMultipleProjects ? `
+                            <button onclick="navigateTo('detail', '${prevProject.id}')" class="text-ink hover:text-brand transition-colors py-2">
+                                ← Prev Project
+                            </button>
+                        ` : ''}
                         <button onclick="navigateTo('projects')" class="text-secondary hover:text-brand transition-colors py-2">
                             All Projects
                         </button>
-                        <button onclick="navigateTo('detail', '${nextProject.id}')" class="text-ink hover:text-brand transition-colors py-2">
-                            Next Project →
-                        </button>
+                        ${hasMultipleProjects ? `
+                            <button onclick="navigateTo('detail', '${nextProject.id}')" class="text-ink hover:text-brand transition-colors py-2">
+                                Next Project →
+                            </button>
+                        ` : ''}
                     </nav>
                 </article>
             `;
@@ -611,46 +836,26 @@
         function getAboutTemplate() {
             return `
                 <article class="view-fade max-w-[1400px] mx-auto px-5 md:px-10 pt-14 md:pt-24 pb-16">
-                    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 mb-24 md:mb-32 items-start">
-                        <div class="lg:col-span-6">
-                            <h1 style="font-size: clamp(20px, 1.75vw, 26px);" class="font-bold tracking-[-0.025em] leading-[1.32] text-ink">
+                    <div class="max-w-[680px] mx-auto">
+                        <section>
+                            <h1 style="font-size: clamp(20px, 2.2vw, 27px);" class="font-bold tracking-[-0.025em] leading-[1.32] text-ink">
                                 “To do something in an effort to get an advantage,<br class="hidden sm:inline" />
                                 get out of a difficult situation.”
                             </h1>
-                        </div>
 
-                        <div class="lg:col-span-6">
-                            <p class="break-keep text-[14px] leading-[1.78] text-ink">
-                                매너브는 전시 기획, 브랜드 경험(CX), 공간 디자인을 아우르는 크리에이티브 스튜디오입니다.<br class="hidden md:inline" />
-                                국내외 프로젝트의 전략 수립부터 현장 구현까지 브랜드의 가치를 완성도 높은 공간 언어로 풀어냅니다.
-                            </p>
-                            <p class="mt-5 text-[13px] leading-[1.78] text-secondary">
-                                Manoeuvre is a creative studio encompassing exhibition planning, brand experience (CX), and spatial design.<br class="hidden md:inline" />
-                                From strategy to on-site realization locally and globally, we translate brand value into a refined spatial language.
-                            </p>
-                        </div>
-                    </section>
-
-                    <section class="grid grid-cols-1 md:grid-cols-3 gap-14 lg:gap-16 items-start">
-                        <div>
-                            <h2 class="text-[11px] uppercase tracking-wideNav text-muted mb-5">Clients & Partners</h2>
-                            <ul class="space-y-2 text-[13.5px] text-ink">
-                                ${STUDIO_INFO.clients.map(client => `<li>${client}</li>`).join('')}
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h2 class="text-[11px] uppercase tracking-wideNav text-muted mb-5">Organization & License</h2>
-                            <ul class="space-y-2 text-[13.5px] text-ink mb-7">
-                                ${STUDIO_INFO.teams.map(team => `<li>${team}</li>`).join('')}
-                            </ul>
-                            <div class="space-y-1">
-                                <p class="text-[11px] text-muted">License</p>
-                                <p class="text-[13px] text-ink">${STUDIO_INFO.licenseKr}</p>
+                            <div class="mt-14 md:mt-[72px]">
+                                <p class="break-keep text-[14px] leading-[1.78] text-ink">
+                                    매너브는 전시 기획, 브랜드 경험(CX), 공간 디자인을 아우르는 크리에이티브 스튜디오입니다.<br class="hidden md:inline" />
+                                    국내외 프로젝트의 전략 수립부터 현장 구현까지 브랜드의 가치를 완성도 높은 공간 언어로 풀어냅니다.
+                                </p>
+                                <p class="mt-5 text-[13px] leading-[1.78] text-secondary">
+                                    Manoeuvre is a creative studio encompassing exhibition planning, brand experience (CX), and spatial design.<br class="hidden md:inline" />
+                                    From strategy to on-site realization locally and globally, we translate brand value into a refined spatial language.
+                                </p>
                             </div>
-                        </div>
+                        </section>
 
-                        <div>
+                        <section class="mt-24 md:mt-32">
                             <h2 class="text-[11px] uppercase tracking-wideNav text-muted mb-5">Studio</h2>
                             <div class="text-[13.5px] leading-[1.7] text-ink mb-6">
                                 <p class="font-medium">${STUDIO_INFO.companyKr}</p>
@@ -668,14 +873,26 @@
                                     ${STUDIO_INFO.instagram}
                                 </a>
                             </div>
-                        </div>
-                    </section>
+                        </section>
+
+                        <section class="mt-16 md:mt-20">
+                            <h2 class="text-[11px] uppercase tracking-wideNav text-muted mb-5">Organization & License</h2>
+                            <ul class="flex flex-wrap items-center gap-x-6 md:gap-x-7 gap-y-2 text-[13.5px] text-ink">
+                                ${STUDIO_INFO.teams.map(team => `<li>${team}</li>`).join('')}
+                            </ul>
+
+                            <div class="mt-12 md:mt-14">
+                                <p class="text-[11px] uppercase tracking-wideNav text-muted mb-4">License</p>
+                                <p class="text-[13.5px] text-ink">${STUDIO_INFO.licenseKr}</p>
+                            </div>
+                        </section>
+                    </div>
                 </article>
             `;
         }
 
         /* =========================================================================
-           UI HELPERS (NAV INDICATORS)
+           UI HELPERS (NAV INDICATORS & GLOBAL EVENTS)
            ========================================================================= */
         function updateNavIndicators() {
             const activeKey = state.route === 'detail' ? 'projects' : state.route;
@@ -688,11 +905,33 @@
             });
         }
 
+        window.addEventListener('hashchange', () => {
+            syncRouteFromHash();
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeMobileMenu({ restoreFocus: true });
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            const header = document.getElementById('site-header');
+            const menu = document.getElementById('mobile-menu');
+            if (!menu.classList.contains('hidden') && header && !header.contains(e.target)) {
+                closeMobileMenu();
+            }
+        });
+
+        window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => {
+            if (e.matches) closeMobileMenu();
+        });
+
         /* =========================================================================
            INIT
            ========================================================================= */
         renderFooter();
-        render();
+        syncRouteFromHash({ initial: true });
     </script>
 </body>
 </html>
