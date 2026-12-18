@@ -254,6 +254,9 @@
 
         /* =========================================================================
            PROJECTS DATA (GOOGLE DRIVE URLS)
+           - title : 메인 히어로·상세 대제목 및 썸네일 롤오버 제목 공통 사용 (단일 소스)
+           - hero  : 메인 히어로·상세 상단 와이드 대표 이미지
+           - thumb : 메인 아카이브 그리드 정사각형(1:1) 썸네일 이미지
            gallery block types:
              - 'normal1' : 일반 1 — 가로 1800 고정 / 세로 자유 (비율 자유, 전체 폭)
              - 'normal2' : 일반 2 — 1800*1800 정방형 고정 (1:1, 태블릿·PC에서 전체 폭의 2/3)
@@ -264,14 +267,13 @@
             {
                 id: 'test-project',
                 title: '2026 FIFA WorldCup',
-                shortTitle: 'FIFA 2026',
                 category: 'Brand Experience',
                 year: '2026',
                 featured: true,
                 hero: 'https://drive.google.com/thumbnail?id=1g61QpeAAJ4anK4Y_BPgTZQFByGQ-ylE7&sz=w2200',
                 thumb: 'https://drive.google.com/thumbnail?id=1waZNMul5Jy4E22u__qsVKcRlKsmd125h&sz=w1200',
-                storyKr: '테스트 프로젝트입니다.',
-                storyEn: 'This is a test project.',
+                storyKr: '프로젝트 설명 국문',
+                storyEn: 'Project analysis English',
                 specs: {
                     Type: 'Brand Showcase',
                     Brand: 'Hyundai',
@@ -300,44 +302,309 @@
                 ]
             },
             {
-                id: 'test-project-2',
-                title: '2026 FIFA WorldCup 2',
-                shortTitle: 'FIFA 2026 2',
+                id: 'hms-seoul-tcr',
+                title: 'TCR Special Exhibition',
                 category: 'Brand Experience',
                 year: '2026',
                 featured: true,
-                hero: 'https://drive.google.com/thumbnail?id=1g61QpeAAJ4anK4Y_BPgTZQFByGQ-ylE7&sz=w2200',
-                thumb: 'https://drive.google.com/thumbnail?id=1waZNMul5Jy4E22u__qsVKcRlKsmd125h&sz=w1200',
-                storyKr: '테스트 프로젝트입니다.',
-                storyEn: 'This is a test project.',
+                hero: 'https://drive.google.com/thumbnail?id=1OAqcq6WecrdJARg2An7pSADnurk3BO2Q&sz=w2200',
+                thumb: 'https://drive.google.com/thumbnail?id=1uL1tjgOx7vsg3EtE7D0m7vGw1IqMZ7Of&sz=w1200',
+                storyKr: '프로젝트 설명 국문',
+                storyEn: 'Project analysis English',
                 specs: {
                     Type: 'Brand Showcase',
                     Brand: 'Hyundai',
                     Client: 'INNOCEAN',
-                    Location: 'Hyundai Motorstudio Goyang',
+                    Location: 'Hyundai Motorstudio Seoul',
                     SOW: 'Space Planning & Design, Schematic Design, Design Development, Construction Design, Graphic Design, Production & Installation, Design & Installation Supervision'
                 },
                 gallery: [
                     {
                         type: 'normal2',
-                        src: 'https://drive.google.com/thumbnail?id=16HFBE637b9urQz12TKBR7S6P8eYw7CRD&sz=w2200'
-                    },
-                    {
-                        type: 'split',
-                        left: 'https://drive.google.com/thumbnail?id=1WLA812I4xdTbLC4a4EOcnANCqqGYqsVB&sz=w2200',
-                        right: 'https://drive.google.com/thumbnail?id=1InSac5pfovDsaKEs7mO4kWKtzrwfXLV6&sz=w2200'
+                        src: 'https://drive.google.com/thumbnail?id=1ENNazz9UROme9P4DxSbfc9U4GDSZEhfa&sz=w2200'
                     },
                     {
                         type: 'normal1',
-                        src: 'https://drive.google.com/thumbnail?id=1PEOEwODy9YxVK-uRPJNVi0Z7WkV3zHK5&sz=w2200'
+                        src: 'https://drive.google.com/thumbnail?id=1k37COJOOg4lA6r-3BHhRnK49D7MBVpe0&sz=w2200'
+                    },
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=1cIkKRDCL3XhDWGP9NgcBOlH6I3fjyyXg&sz=w2200'
                     },
                     {
                         type: 'normal3',
-                        src: 'https://drive.google.com/thumbnail?id=1M5Y06xeh5L3-8ZhlDRdGo3KQsx0T7PoM&sz=w2200'
+                        src: 'https://drive.google.com/thumbnail?id=1prjCTNCujMHNinGnbF8VJRQaOoDMcD33&sz=w2200'
+                    },
+                ]
+            },
+            {
+                id: 'hms-seoul-nx5',
+                title: 'The all-new TUCSON',
+                category: 'Brand Experience',
+                year: '2026',
+                featured: true,
+                hero: 'https://drive.google.com/thumbnail?id=1pZpfqIGPWHoa_GusdFehMGEs0McrsgGj&sz=w2200',
+                thumb: 'https://drive.google.com/thumbnail?id=1QDKf2pNG8K4UpXu9SdjK3vTJ4QzutG7O&sz=w1200',
+                storyKr: '프로젝트 설명 국문',
+                storyEn: 'Project analysis English',
+                specs: {
+                    Type: 'Brand Showcase',
+                    Brand: 'Hyundai',
+                    Client: 'INNOCEAN',
+                    Location: 'Hyundai Motorstudio Seoul',
+                    SOW: 'Space Planning & Design, Schematic Design, Design Development, Construction Design, Graphic Design, Production & Installation, Design & Installation Supervision'
+                },
+                gallery: [
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=1GIyFlvHd6yM5QdlTT3Ldh6Kin_TS-eVA&sz=w2200'
+                    },
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=18LXA1aS4WJNG9s8rOCGastKatJmwLA5I&sz=w2200'
+                    },
+                ]
+            },
+            {
+                id: 'hms-seoul-cn8',
+                title: 'The all-new AVANTE',
+                category: 'Brand Experience',
+                year: '2026',
+                featured: true,
+                hero: 'https://drive.google.com/thumbnail?id=1QfK3qCLZbrAXLZc4aKfO2zTcxGs0_jK1&sz=w2200',
+                thumb: 'https://drive.google.com/thumbnail?id=1pntqA6P-qJd2sDzozA9wOlrLxhwRjaoN&sz=w1200',
+                storyKr: '프로젝트 설명 국문',
+                storyEn: 'Project analysis English',
+                specs: {
+                    Type: 'Brand Showcase',
+                    Brand: 'Hyundai',
+                    Client: 'INNOCEAN',
+                    Location: 'Hyundai Motorstudio Seoul',
+                    SOW: 'Space Planning & Design, Schematic Design, Design Development, Construction Design, Graphic Design, Production & Installation, Design & Installation Supervision'
+                },
+                gallery: [
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=1nJi5afCtH3xpBu3-bMcLARy4gwdNReo3&sz=w2200'
+                    },
+                    {
+                        type: 'split',
+                        left: 'https://drive.google.com/thumbnail?id=1sf9GLhUOw2GV4pY8vU6UZXHkIqLILAis&sz=w2200',
+                        right: 'https://drive.google.com/thumbnail?id=153X04a7QDTZqTK9CimYBJ62fjCKDiDmQ&sz=w2200'
+                    },
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=1nJ81j4cGgEUgAeyRUHWyY25V_0_oFh-G&sz=w2200'
+                    },
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=1FhewYwDu5WKp-GFoUNQJZB8uoZGn6Tz5&sz=w2200'
+                    },
+                ]
+            },
+            {
+                id: 'hms-goyang-cn8',
+                title: 'The all-new AVANTE',
+                category: 'Brand Experience',
+                year: '2026',
+                featured: true,
+                hero: 'https://drive.google.com/thumbnail?id=16zEr4V8dIeOnLFaniY6fFh1LtNOH3C6A&sz=w2200',
+                thumb: 'https://drive.google.com/thumbnail?id=16zEr4V8dIeOnLFaniY6fFh1LtNOH3C6A&sz=w1200',
+                storyKr: '프로젝트 설명 국문',
+                storyEn: 'Project analysis English',
+                specs: {
+                    Type: 'Brand Showcase',
+                    Brand: 'Hyundai',
+                    Client: 'INNOCEAN',
+                    Location: 'Hyundai Motorstudio Seoul',
+                    SOW: 'Space Planning & Design, Schematic Design, Design Development, Construction Design, Graphic Design, Production & Installation, Design & Installation Supervision'
+                },
+                gallery: [
+                    {
+                        type: 'normal2',
+                        src: 'https://drive.google.com/thumbnail?id=1FXQXY8bEWsAav10WrmOKm_EOJJ9JBi0O&sz=w2200'
+                    },
+                    {
+                        type: 'split',
+                        left: 'https://drive.google.com/thumbnail?id=1bw2GU5-SqEwOQSiU_5vKKrvhg3nJKYwy&sz=w2200',
+                        right: 'https://drive.google.com/thumbnail?id=1e2GE78NC5_JX8cggrbUxHcpBPl2dmtGf&sz=w2200'
+                    },
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=1PcO0P25pTs2RqpHdQk_6yl9EQENNqERi&sz=w2200'
+                    },
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=1sjxZ0KTyTtZTVxFIScG2DzBLbCWFHwmQ&sz=w2200'
+                    },
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=1N8oL2SqIP4HGOpdkUT8iOtCCJcHdr8uU&sz=w2200'
+                    },
+                    {
+                        type: 'split',
+                        left: 'https://drive.google.com/thumbnail?id=1bHV1BdH_4b6t2J4dJwePrBgSNckO82rx&sz=w2200',
+                        right: 'https://drive.google.com/thumbnail?id=1ByFBd3yFrd9YIRudSAipibFKLKHdV3y_&sz=w2200'
+                    },
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=1vtVw8ZnOFGSTMA9_hJTgQfS4l_QiE2Fs&sz=w2200'
+                    },
+                ]
+            },
+            {
+                id: 'hms-goyang-kids',
+                title: 'Hyundai Kids Motorshow',
+                category: 'Brand Experience',
+                year: '2026',
+                featured: true,
+                hero: 'https://drive.google.com/thumbnail?id=19Tl8_jO46c6S6EuBI0wo7-OTPxM0VpZD&sz=w2200',
+                thumb: 'https://drive.google.com/thumbnail?id=19Tl8_jO46c6S6EuBI0wo7-OTPxM0VpZD&sz=w1200',
+                storyKr: '프로젝트 설명 국문',
+                storyEn: 'Project analysis English',
+                specs: {
+                    Type: 'Brand Showcase',
+                    Brand: 'Hyundai',
+                    Client: 'INNOCEAN',
+                    Location: 'Hyundai Motorstudio Seoul',
+                    SOW: 'Space Planning & Design, Schematic Design, Design Development, Construction Design, Graphic Design, Production & Installation, Design & Installation Supervision'
+                },
+                gallery: [
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=15Jq7GugspVdmzIC6rDpBR-3Ltfmstz7W&sz=w2200'
+                    },
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=1TpL49zDQNU3USXJLKduItdrxhmSQYjTO&sz=w2200'
+                    },
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=1D_gyfGMLJ6L5wbf1zwzgMVMqZeCldxp5&sz=w2200'
+                    },
+                ]
+            },
+            {
+                id: 'iaa-2025',
+                title: 'IAA Mobility 2025',
+                category: 'Brand Experience',
+                year: '2025',
+                featured: true,
+                hero: 'https://drive.google.com/thumbnail?id=1Tf8bRvTxg75HQAZBcyxjwMtKsdu4VChe&sz=w2200',
+                thumb: 'https://drive.google.com/thumbnail?id=1Tf8bRvTxg75HQAZBcyxjwMtKsdu4VChe&sz=w1200',
+                storyKr: '프로젝트 설명 국문',
+                storyEn: 'Project analysis English',
+                specs: {
+                    Type: 'Brand Showcase',
+                    Brand: 'Hyundai',
+                    Client: 'INNOCEAN',
+                    Location: 'Hyundai Motorstudio Seoul',
+                    SOW: 'Space Planning & Design, Schematic Design, Design Development, Construction Design, Graphic Design, Production & Installation, Design & Installation Supervision'
+                },
+                gallery: [
+                    {
+                        type: 'normal2',
+                        src: 'https://drive.google.com/thumbnail?id=1pyvxcsFY8LFrbXhed_oKywJvleKO_KZx&sz=w2200'
+                    },
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=1k4tQ-yTSiRhuMcxHEFYXuskJk_Tsg_oo&sz=w2200'
+                    },
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=1J-O6tmLo_oPMkdM4EvZ3j9pqWg-_US2a&sz=w2200'
+                    },
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=1zgDFjBt6t65ND5FeTq4ZA23Zfwm45wq4&sz=w2200'
+                    },
+                    {
+                        type: 'normal2',
+                        src: 'https://drive.google.com/thumbnail?id=1zgDFjBt6t65ND5FeTq4ZA23Zfwm45wq4&sz=w2200'
+                    },
+                ]
+            },
+            {
+                id: 'jeonbuk-hyundai',
+                title: 'JBFC Fan Experience Center',
+                category: 'JBFC Fan Experience Center',
+                year: '2025',
+                featured: true,
+                hero: 'https://drive.google.com/thumbnail?id=1yY-29cU8bOa8D6t-4LktK4kFuhEXCkR4&sz=w2200',
+                thumb: 'https://drive.google.com/thumbnail?id=1DTKl0kDHIHvgLnaudLSrBsrxxLiiCmAq&sz=w1200',
+                storyKr: '프로젝트 설명 국문',
+                storyEn: 'Project analysis English',
+                specs: {
+                    Type: 'Brand Showcase',
+                    Brand: 'Hyundai',
+                    Client: 'INNOCEAN',
+                    Location: 'Hyundai Motorstudio Seoul',
+                    SOW: 'Space Planning & Design, Schematic Design, Design Development, Construction Design, Graphic Design, Production & Installation, Design & Installation Supervision'
+                },
+                gallery: [
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=1SDFsGC4kmYUyWevLF5UBW2DHbSmkdBZK&sz=w2200'
+                    },
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=1sTX2dnnYlIFIJ-nSAg5DCdnH4BR6Ossu&sz=w2200'
+                    },
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=1Nl8-teEAWpzqTsrJLhoI9ClJVexfWtP3&sz=w2200'
+                    },
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=1p8XMZPQJYSnuXLkG-0Hhn2-MqprvWu90&sz=w2200'
+                    },
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=1_OQgvA5NhbMk5OvgRm2QDMIK7OVKnnZM&sz=w2200'
+                    },
+                    {
+                        type: 'normal3',
+                        src: 'https://drive.google.com/thumbnail?id=1ijsgr--jBbWMh3BaxxPSBKacpD5B-mJw&sz=w2200'
+                    },
+                    {
+                        type: 'split',
+                        left: 'https://drive.google.com/thumbnail?id=1Kr_et-lNeKoskRnG52qLluVji8fX5v-v&sz=w2200',
+                        right: 'https://drive.google.com/thumbnail?id=1fqVwNNXWiJd8n5CLFASuV1iyiQGVKnaa&sz=w2200'
+                    },
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=1R75ZJ_6oMu_ucavt9YHM1A3EPQ-xhB85&sz=w2200'
+                    },
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=16dHvzIydlKaowFp_NRtuOzX5xmIO1Hat&sz=w2200'
+                    },
+                    {
+                        type: 'normal3',
+                        src: 'https://drive.google.com/thumbnail?id=1DTKl0kDHIHvgLnaudLSrBsrxxLiiCmAq&sz=w2200'
+                    },
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=1yY-29cU8bOa8D6t-4LktK4kFuhEXCkR4&sz=w2200'
+                    },
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=1W92cB-Ydp8BUhCmS5fFl4Rb6ZyKyc4nu&sz=w2200'
+                    },
+                    {
+                        type: 'normal1',
+                        src: 'https://drive.google.com/thumbnail?id=1gw7D7TxtsJOp7X01Y6iVeQqpxFEG_bhc&sz=w2200'
                     },
                 ]
             },
         ];
+
+        // 제목 단일 소스 정규화: 추후 shortTitle이 포함된 데이터가 들어와도 항상 title 기준으로 동기화 (thumb 미기재 시에만 hero 폴백)
+        PROJECTS.forEach(project => {
+            project.title = project.title || project.shortTitle || '';
+            project.shortTitle = project.title;
+            project.thumb = project.thumb || project.hero || '';
+        });
 
         const CATEGORIES = ['All', 'Brand Experience', 'Customer Experience'];
         const FEATURED_PROJECTS = PROJECTS.filter(p => p.featured);
@@ -775,23 +1042,31 @@
                 `;
             }
 
-            return filtered.map(project => `
-                <article onclick="navigateTo('detail', '${project.id}')" class="relative aspect-square overflow-hidden cursor-pointer group">
-                    ${renderDriveImg({
-                        src: project.thumb,
-                        alt: project.shortTitle,
-                        size: 'w1200',
-                        lazy: true,
-                        className: 'w-full h-full object-cover block transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]'
-                    })}
-                    <div class="absolute inset-0 bg-ink/0 group-hover:bg-ink/45 transition-colors duration-300 flex flex-col justify-end p-4">
-                        <div class="opacity-0 translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
-                            <p class="text-[12px] font-semibold text-pure tracking-tight leading-snug">${project.shortTitle}</p>
-                            <p class="text-[11px] text-pure/80 mt-0.5">${project.category} ${project.year}</p>
+            return filtered.map(project => {
+                const locationText = project.specs && project.specs.Location ? project.specs.Location : '';
+                const hoverMeta = [project.year, locationText]
+                    .map(v => String(v || '').trim())
+                    .filter(Boolean)
+                    .join(' ');
+
+                return `
+                    <article onclick="navigateTo('detail', '${project.id}')" class="relative aspect-square overflow-hidden cursor-pointer group">
+                        ${renderDriveImg({
+                            src: project.thumb,
+                            alt: project.title,
+                            size: 'w1200',
+                            lazy: true,
+                            className: 'w-full h-full object-cover block transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]'
+                        })}
+                        <div class="absolute inset-0 bg-ink/0 group-hover:bg-ink/45 transition-colors duration-300 flex flex-col justify-end p-4">
+                            <div class="opacity-0 translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                                <p class="text-[12px] font-semibold text-pure tracking-tight leading-snug">${project.title}</p>
+                                ${hoverMeta ? `<p class="text-[11px] text-pure/80 mt-0.5 leading-snug">${hoverMeta}</p>` : ''}
+                            </div>
                         </div>
-                    </div>
-                </article>
-            `).join('');
+                    </article>
+                `;
+            }).join('');
         }
 
         // 2. PROJECT DETAIL VIEW
@@ -941,7 +1216,7 @@
                     </section>
 
                     <section class="space-y-16 md:space-y-20 lg:space-y-[104px]">
-                        ${galleryBlocks.map(block => renderGalleryBlock(block, project.shortTitle)).join('')}
+                        ${galleryBlocks.map(block => renderGalleryBlock(block, project.title)).join('')}
                     </section>
 
                     <nav class="mt-24 md:mt-32 flex items-center ${hasMultipleProjects ? 'justify-between' : 'justify-center'} text-[12px] font-normal">
@@ -976,11 +1251,11 @@
 
                             <div class="mt-14 md:mt-[72px]">
                                 <p class="break-keep text-[14px] leading-[1.78] text-ink">
-                                    매너브는 전시 기획, 브랜드 경험(CX), 공간 디자인을 아우르는 크리에이티브 스튜디오입니다.<br class="hidden md:inline" />
+                                    매너브는 전시 기획과 브랜드 경험, 공간 디자인을 아우르는 크리에이티브 스튜디오입니다.<br class="hidden md:inline" />
                                     국내외 프로젝트의 전략 수립부터 현장 구현까지 브랜드의 가치를 완성도 높은 공간 언어로 풀어냅니다.
                                 </p>
                                 <p class="mt-5 text-[13px] leading-[1.78] text-secondary">
-                                    Manoeuvre is a creative studio encompassing exhibition planning, brand experience (CX), and spatial design.<br class="hidden md:inline" />
+                                    Manoeuvre is a creative studio encompassing exhibition planning, brand experience, and spatial design.<br class="hidden md:inline" />
                                     From strategy to on-site realization locally and globally, we translate brand value into a refined spatial language.
                                 </p>
                             </div>
