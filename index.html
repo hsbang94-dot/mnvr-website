@@ -349,11 +349,20 @@
              - #about                    -> About view
              - #project/<id>             -> Project detail view
            ========================================================================= */
+        const HERO_SLIDE_INTERVAL_MS = 5000;
+        const HERO_SLIDE_DURATION_MS = 700;
+
         const state = {
             route: 'projects',
             activeCategory: 'All',
             featuredIndex: 0,
             currentProjectId: null
+        };
+
+        const heroSlider = {
+            autoTimer: null,
+            snapTimer: null,
+            trackPos: 1
         };
 
         function setMobileMenuOpen(isOpen, { restoreFocus = false } = {}) {
@@ -494,18 +503,92 @@
             if (archiveGrid) archiveGrid.innerHTML = getArchiveGridInner();
         }
 
-        function cycleFeatured(direction) {
-            const total = FEATURED_PROJECTS.length;
-            if (total <= 1) return;
-            state.featuredIndex = (state.featuredIndex + direction + total) % total;
-            const showcase = document.getElementById('featured-showcase');
-            if (showcase) showcase.innerHTML = getFeaturedShowcaseInner();
+        function getFeaturedSlides() {
+            return FEATURED_PROJECTS.length > 0 ? FEATURED_PROJECTS : PROJECTS.slice(0, 1);
+        }
+
+        function stopHeroAutoSlide({ clearSnap = true } = {}) {
+            if (heroSlider.autoTimer) {
+                clearInterval(heroSlider.autoTimer);
+                heroSlider.autoTimer = null;
+            }
+            if (clearSnap && heroSlider.snapTimer) {
+                clearTimeout(heroSlider.snapTimer);
+                heroSlider.snapTimer = null;
+            }
+        }
+
+        function startHeroAutoSlide() {
+            stopHeroAutoSlide({ clearSnap: false });
+            const slides = getFeaturedSlides();
+            if (state.route !== 'projects' || slides.length <= 1 || document.hidden) return;
+
+            heroSlider.autoTimer = setInterval(() => {
+                cycleFeatured(1, { isAuto: true });
+            }, HERO_SLIDE_INTERVAL_MS);
+        }
+
+        function cycleFeatured(direction, { isAuto = false } = {}) {
+            const slides = getFeaturedSlides();
+            const total = slides.length;
+            if (total <= 1 || state.route !== 'projects') return;
+
+            const track = document.getElementById('featured-track');
+            if (!track) return;
+
+            if (heroSlider.snapTimer) {
+                clearTimeout(heroSlider.snapTimer);
+                heroSlider.snapTimer = null;
+            }
+
+            if (direction > 0 && heroSlider.trackPos >= total + 1) {
+                track.style.transition = 'none';
+                heroSlider.trackPos = 1;
+                track.style.transform = `translate3d(-${heroSlider.trackPos * 100}%, 0, 0)`;
+                void track.offsetWidth;
+            } else if (direction < 0 && heroSlider.trackPos <= 0) {
+                track.style.transition = 'none';
+                heroSlider.trackPos = total;
+                track.style.transform = `translate3d(-${heroSlider.trackPos * 100}%, 0, 0)`;
+                void track.offsetWidth;
+            }
+
+            const step = direction >= 0 ? 1 : -1;
+            heroSlider.trackPos += step;
+            state.featuredIndex = (state.featuredIndex + step + total) % total;
+
+            void track.offsetWidth;
+            track.style.transition = `transform ${HERO_SLIDE_DURATION_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+            track.style.transform = `translate3d(-${heroSlider.trackPos * 100}%, 0, 0)`;
+
+            const caption = document.getElementById('featured-caption');
+            if (caption) {
+                caption.innerHTML = getFeaturedCaptionInner(slides[state.featuredIndex], { animate: true });
+            }
+
+            if (heroSlider.trackPos === total + 1 || heroSlider.trackPos === 0) {
+                const targetRealPos = heroSlider.trackPos === total + 1 ? 1 : total;
+                heroSlider.snapTimer = setTimeout(() => {
+                    heroSlider.snapTimer = null;
+                    const liveTrack = document.getElementById('featured-track');
+                    if (!liveTrack) return;
+                    liveTrack.style.transition = 'none';
+                    heroSlider.trackPos = targetRealPos;
+                    liveTrack.style.transform = `translate3d(-${heroSlider.trackPos * 100}%, 0, 0)`;
+                }, HERO_SLIDE_DURATION_MS + 20);
+            }
+
+            if (!isAuto) {
+                startHeroAutoSlide();
+            }
         }
 
         function render() {
+            stopHeroAutoSlide();
             const root = document.getElementById('app-root');
             if (state.route === 'projects') {
                 root.innerHTML = getProjectsMainTemplate();
+                startHeroAutoSlide();
             } else if (state.route === 'detail') {
                 root.innerHTML = getDetailTemplate(state.currentProjectId);
             } else if (state.route === 'about') {
@@ -559,29 +642,88 @@
             `;
         }
 
-        function getFeaturedShowcaseInner() {
-            const current = FEATURED_PROJECTS[state.featuredIndex] || PROJECTS[0];
-            if (!current) return '';
+        function renderFeaturedSlideItem(slide, { isClone = false } = {}) {
+            return `
+                <div
+                    onclick="navigateTo('detail', '${slide.id}')"
+                    ${isClone ? 'aria-hidden="true"' : ''}
+                    class="w-full h-full shrink-0 overflow-hidden cursor-pointer"
+                >
+                    ${renderDriveImg({
+                        src: slide.hero,
+                        alt: slide.title,
+                        className: 'w-full h-full object-cover block transition-transform duration-1000 ease-out group-hover:scale-[1.018]'
+                    })}
+                </div>
+            `;
+        }
 
-            const showArrows = FEATURED_PROJECTS.length > 1;
+        function getFeaturedCaptionInner(current, { animate = false } = {}) {
             const locationText = current.specs && current.specs.Location ? current.specs.Location : '';
+            return `
+                <div class="${animate ? 'showcase-fade' : ''}">
+                    <h1
+                        onclick="navigateTo('detail', '${current.id}')"
+                        class="mt-4 text-xl sm:text-2xl md:text-[28px] font-bold uppercase tracking-tighter leading-[1.2] text-ink hover:text-brand transition-colors duration-200 cursor-pointer"
+                    >
+                        ${current.title}
+                    </h1>
+
+                    <div class="mt-1.5 flex flex-wrap items-center gap-4 text-[12px] font-normal text-muted">
+                        <span>${current.category}</span>
+                        <span>${current.year}</span>
+                        ${locationText ? `<span>${locationText}</span>` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function getFeaturedShowcaseInner() {
+            const slides = getFeaturedSlides();
+            if (slides.length === 0) return '';
+
+            if (state.featuredIndex >= slides.length || state.featuredIndex < 0) {
+                state.featuredIndex = 0;
+            }
+
+            const current = slides[state.featuredIndex];
+            const hasMultiple = slides.length > 1;
+
+            let trackMarkup = '';
+            let initialOffsetPercent = 0;
+
+            if (hasMultiple) {
+                const firstClone = slides[0];
+                const lastClone = slides[slides.length - 1];
+                heroSlider.trackPos = state.featuredIndex + 1;
+                initialOffsetPercent = heroSlider.trackPos * 100;
+
+                trackMarkup = [
+                    renderFeaturedSlideItem(lastClone, { isClone: true }),
+                    ...slides.map(slide => renderFeaturedSlideItem(slide)),
+                    renderFeaturedSlideItem(firstClone, { isClone: true })
+                ].join('');
+            } else {
+                heroSlider.trackPos = 0;
+                trackMarkup = renderFeaturedSlideItem(current);
+            }
 
             return `
-                <div class="showcase-fade w-full">
-                    <div class="relative group">
-                        <div onclick="navigateTo('detail', '${current.id}')" class="w-full aspect-[16/9] md:aspect-[21/9] overflow-hidden cursor-pointer">
-                            ${renderDriveImg({
-                                src: current.hero,
-                                alt: current.title,
-                                className: 'w-full h-full object-cover block transition-transform duration-1000 ease-out group-hover:scale-[1.018]'
-                            })}
+                <div class="w-full">
+                    <div class="relative group w-full aspect-[16/9] md:aspect-[21/9] overflow-hidden">
+                        <div
+                            id="featured-track"
+                            class="flex w-full h-full will-change-transform"
+                            style="transform: translate3d(-${initialOffsetPercent}%, 0, 0);"
+                        >
+                            ${trackMarkup}
                         </div>
 
-                        ${showArrows ? `
+                        ${hasMultiple ? `
                             <button
                                 onclick="event.stopPropagation(); cycleFeatured(-1);"
                                 aria-label="Previous featured project"
-                                class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 md:w-10 md:h-10 flex items-center justify-center text-pure/90 hover:text-pure bg-ink/15 hover:bg-ink/35 opacity-70 md:opacity-0 md:group-hover:opacity-100 transition-all duration-200"
+                                class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 md:w-10 md:h-10 flex items-center justify-center text-pure/90 hover:text-pure bg-ink/15 hover:bg-ink/35 opacity-70 md:opacity-0 md:group-hover:opacity-100 transition-all duration-200"
                             >
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                                     <path d="M15 18L9 12L15 6" stroke-linecap="square"/>
@@ -590,7 +732,7 @@
                             <button
                                 onclick="event.stopPropagation(); cycleFeatured(1);"
                                 aria-label="Next featured project"
-                                class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 md:w-10 md:h-10 flex items-center justify-center text-pure/90 hover:text-pure bg-ink/15 hover:bg-ink/35 opacity-70 md:opacity-0 md:group-hover:opacity-100 transition-all duration-200"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 md:w-10 md:h-10 flex items-center justify-center text-pure/90 hover:text-pure bg-ink/15 hover:bg-ink/35 opacity-70 md:opacity-0 md:group-hover:opacity-100 transition-all duration-200"
                             >
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                                     <path d="M9 18L15 12L9 6" stroke-linecap="square"/>
@@ -599,19 +741,8 @@
                         ` : ''}
                     </div>
 
-                    <div>
-                        <h1
-                            onclick="navigateTo('detail', '${current.id}')"
-                            class="mt-4 text-xl sm:text-2xl md:text-[28px] font-bold uppercase tracking-tighter leading-[1.2] text-ink hover:text-brand transition-colors duration-200 cursor-pointer"
-                        >
-                            ${current.title}
-                        </h1>
-
-                        <div class="mt-1.5 flex flex-wrap items-center gap-4 text-[12px] font-normal text-muted">
-                            <span>${current.category}</span>
-                            <span>${current.year}</span>
-                            ${locationText ? `<span>${locationText}</span>` : ''}
-                        </div>
+                    <div id="featured-caption">
+                        ${getFeaturedCaptionInner(current)}
                     </div>
                 </div>
             `;
@@ -925,6 +1056,21 @@
 
         window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => {
             if (e.matches) closeMobileMenu();
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                stopHeroAutoSlide();
+            } else if (state.route === 'projects') {
+                const slides = getFeaturedSlides();
+                const track = document.getElementById('featured-track');
+                if (track && slides.length > 1) {
+                    track.style.transition = 'none';
+                    heroSlider.trackPos = state.featuredIndex + 1;
+                    track.style.transform = `translate3d(-${heroSlider.trackPos * 100}%, 0, 0)`;
+                }
+                startHeroAutoSlide();
+            }
         });
 
         /* =========================================================================
