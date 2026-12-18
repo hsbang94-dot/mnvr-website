@@ -254,9 +254,13 @@
 
         /* =========================================================================
            PROJECTS DATA (GOOGLE DRIVE URLS)
-           - title : 메인 히어로·상세 대제목 및 썸네일 롤오버 제목 공통 사용 (단일 소스)
-           - hero  : 메인 히어로·상세 상단 와이드 대표 이미지
-           - thumb : 메인 아카이브 그리드 정사각형(1:1) 썸네일 이미지
+           - title     : 메인 히어로·상세 대제목 및 썸네일 롤오버 제목 공통 사용 (단일 소스)
+           - hero      : 메인 히어로·상세 상단 와이드 대표 이미지
+           - thumb     : 메인 아카이브 그리드 정사각형(1:1) 썸네일 이미지
+           - copyright : 상세 페이지 메타정보 하단 저작권 (단일 문자열 또는 배열로 여러 개 기재 가능)
+                         · 1개 예시  : copyright: 'hyundai motorstudio'
+                         · 여러개 예시: copyright: ['hyundai motorstudio', 'Photo by Studio A']
+                         · 연도 별도  : 'ⓒ 2025 Custom Owner' 처럼 ⓒ/©로 시작하면 입력 문구 그대로 출력
            gallery block types:
              - 'normal1' : 일반 1 — 가로 1800 고정 / 세로 자유 (비율 자유, 전체 폭)
              - 'normal2' : 일반 2 — 1800*1800 정방형 고정 (1:1, 태블릿·PC에서 전체 폭의 2/3)
@@ -269,6 +273,7 @@
                 title: '2026 FIFA WorldCup',
                 category: 'Brand Experience',
                 year: '2026',
+                copyright: 'hyundai motorstudio',
                 featured: true,
                 hero: 'https://drive.google.com/thumbnail?id=1g61QpeAAJ4anK4Y_BPgTZQFByGQ-ylE7&sz=w2200',
                 thumb: 'https://drive.google.com/thumbnail?id=1waZNMul5Jy4E22u__qsVKcRlKsmd125h&sz=w1200',
@@ -304,6 +309,7 @@
                 title: 'TCR Special Exhibition',
                 category: 'Brand Experience',
                 year: '2026',
+                copyright: 'hyundai motorstudio',
                 featured: true,
                 hero: 'https://drive.google.com/thumbnail?id=1OAqcq6WecrdJARg2An7pSADnurk3BO2Q&sz=w2200',
                 thumb: 'https://drive.google.com/thumbnail?id=1uL1tjgOx7vsg3EtE7D0m7vGw1IqMZ7Of&sz=w1200',
@@ -338,6 +344,7 @@
                 title: 'The all-new TUCSON',
                 category: 'Brand Experience',
                 year: '2026',
+                copyright: 'hyundai motorstudio',
                 featured: true,
                 hero: 'https://drive.google.com/thumbnail?id=1pZpfqIGPWHoa_GusdFehMGEs0McrsgGj&sz=w2200',
                 thumb: 'https://drive.google.com/thumbnail?id=1QDKf2pNG8K4UpXu9SdjK3vTJ4QzutG7O&sz=w1200',
@@ -364,6 +371,7 @@
                 title: 'The all-new AVANTE',
                 category: 'Brand Experience',
                 year: '2026',
+                copyright: 'hyundai motorstudio',
                 featured: true,
                 hero: 'https://drive.google.com/thumbnail?id=1QfK3qCLZbrAXLZc4aKfO2zTcxGs0_jK1&sz=w2200',
                 thumb: 'https://drive.google.com/thumbnail?id=1pntqA6P-qJd2sDzozA9wOlrLxhwRjaoN&sz=w1200',
@@ -399,6 +407,7 @@
                 title: 'The all-new AVANTE',
                 category: 'Brand Experience',
                 year: '2026',
+                copyright: 'hyundai motorstudio',
                 featured: true,
                 hero: 'https://drive.google.com/thumbnail?id=16zEr4V8dIeOnLFaniY6fFh1LtNOH3C6A&sz=w2200',
                 thumb: 'https://drive.google.com/thumbnail?id=16zEr4V8dIeOnLFaniY6fFh1LtNOH3C6A&sz=w1200',
@@ -447,6 +456,7 @@
                 title: 'Hyundai Kids Motorshow',
                 category: 'Brand Experience',
                 year: '2026',
+                copyright: 'hyundai motorstudio',
                 featured: true,
                 hero: 'https://drive.google.com/thumbnail?id=19Tl8_jO46c6S6EuBI0wo7-OTPxM0VpZD&sz=w2200',
                 thumb: 'https://drive.google.com/thumbnail?id=19Tl8_jO46c6S6EuBI0wo7-OTPxM0VpZD&sz=w1200',
@@ -477,6 +487,7 @@
                 title: 'IAA Mobility 2025',
                 category: 'Brand Experience',
                 year: '2025',
+                copyright: 'hyundai motor company',
                 featured: true,
                 hero: 'https://drive.google.com/thumbnail?id=1Tf8bRvTxg75HQAZBcyxjwMtKsdu4VChe&sz=w2200',
                 thumb: 'https://drive.google.com/thumbnail?id=1Tf8bRvTxg75HQAZBcyxjwMtKsdu4VChe&sz=w1200',
@@ -515,6 +526,7 @@
                 title: 'Christmas Illumination',
                 category: 'Brand Experience',
                 year: '2024, 2025, 2026',
+                copyright: 'hyundai motorstudio',
                 featured: true,
                 hero: 'https://drive.google.com/thumbnail?id=1LBktazShOhJUgxmm7hD1syjuEG51enP2&sz=w2200',
                 thumb: 'https://drive.google.com/thumbnail?id=1vVPjgaqKNP__X3YtNwotnPQVxaRVpV4J&sz=w1200',
@@ -539,8 +551,9 @@
             {
                 id: 'jeonbuk-hyundai',
                 title: 'JBFC Fan Experience Center',
-                category: 'JBFC Fan Experience Center',
+                category: 'Brand Experience',
                 year: '2025',
+                copyright: 'INNOCEAN',
                 featured: true,
                 hero: 'https://drive.google.com/thumbnail?id=1yY-29cU8bOa8D6t-4LktK4kFuhEXCkR4&sz=w2200',
                 thumb: 'https://drive.google.com/thumbnail?id=1DTKl0kDHIHvgLnaudLSrBsrxxLiiCmAq&sz=w1200',
@@ -1163,6 +1176,36 @@
             `;
         }
 
+        function formatSingleCopyright(entry, defaultYear = '') {
+            if (!entry) return '';
+
+            if (typeof entry === 'object') {
+                const rawText = String(entry.text || entry.owner || entry.name || '').trim();
+                if (!rawText) return '';
+                if (/^[ⓒ©]/.test(rawText)) return rawText;
+                const entryYear = String(entry.year !== undefined ? entry.year : defaultYear).trim();
+                return entryYear ? `ⓒ ${entryYear} ${rawText}` : `ⓒ ${rawText}`;
+            }
+
+            const raw = String(entry).trim();
+            if (!raw) return '';
+            if (/^[ⓒ©]/.test(raw)) return raw;
+            return defaultYear ? `ⓒ ${defaultYear} ${raw}` : `ⓒ ${raw}`;
+        }
+
+        function formatProjectCopyrights(project) {
+            if (!project) return [];
+            const source = project.copyright !== undefined ? project.copyright : project.copyrights;
+            if (source === undefined || source === null) return [];
+
+            const defaultYear = String(project.year || '').trim();
+            const entries = Array.isArray(source) ? source : [source];
+
+            return entries
+                .map(entry => formatSingleCopyright(entry, defaultYear))
+                .filter(Boolean);
+        }
+
         function getDetailTemplate(projectId) {
             if (PROJECTS.length === 0) {
                 return `
@@ -1185,6 +1228,7 @@
             const nextProject = PROJECTS[(currentIdx + 1) % PROJECTS.length];
             const specsEntries = Object.entries(project.specs || {});
             const galleryBlocks = Array.isArray(project.gallery) ? project.gallery : [];
+            const copyrightLines = formatProjectCopyrights(project);
 
             return `
                 <article class="view-fade max-w-[1400px] mx-auto px-5 md:px-10 pt-4 pb-8">
@@ -1215,6 +1259,12 @@
                                 </div>
                             `).join('')}
                         </div>
+
+                        ${copyrightLines.length > 0 ? `
+                            <div class="mt-8 md:mt-10 space-y-1 text-[12px] font-normal text-muted leading-[1.6]">
+                                ${copyrightLines.map(line => `<p>${line}</p>`).join('')}
+                            </div>
+                        ` : ''}
                     </section>
 
                     <section class="space-y-16 md:space-y-20 lg:space-y-[104px]">
