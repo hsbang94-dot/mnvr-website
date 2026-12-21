@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MNVR — Manoeuvre</title>
+    <title>MANOEUVRE</title>
 
     <!-- Pretendard Font CDN -->
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -93,7 +93,7 @@
     <header id="site-header" class="fixed top-0 left-0 w-full z-40 bg-pure h-[69px]">
         <div class="relative z-20 bg-pure max-w-[1400px] mx-auto px-5 md:px-10 h-[69px] flex items-center justify-between">
             <!-- Left Logo: Google Drive URL + Inline SVG Fallback (1.5x scaled) -->
-            <button onclick="navigateTo('projects')" class="py-1.5" aria-label="Manoeuvre (MNVR) Home">
+            <button onclick="navigateTo('projects')" class="py-1.5" aria-label="MANOEUVRE (MNVR) Home">
                 <img
                     id="gnb-logo-img"
                     src="https://drive.google.com/thumbnail?id=1n_SWIdWpc4LC-l8tOkImwvf7Z-P8Pem-&sz=w1000"
@@ -173,7 +173,7 @@
     <script id="mnvr-data" type="application/json">
 {
     "studioInfo": {
-        "copyright": "© Manoeuvre",
+        "copyright": "© MANOEUVRE Co., LTD.",
         "companyKr": "(주)매너브",
         "addressKr": "서울 중구 동호로20길 40 3층",
         "email": "mnvradmin@mnvr.co.kr",
@@ -270,7 +270,7 @@
             "title": "UX Studio Renewal",
             "category": "Concept Proposal",
             "year": "2026",
-            "copyright": "Manoeuvre",
+            "copyright": "MANOEUVRE",
             "featured": true,
             "hidden": false,
             "hero": "https://drive.google.com/thumbnail?id=1Hi_2injVD4z0jBCt8R8P9s-iAnsMpYkh&sz=w2200",
@@ -572,7 +572,7 @@
             "title": "IONIQ Brand Launch Show in China",
             "category": "Concept Proposal",
             "year": "2026",
-            "copyright": "Manoeuvre",
+            "copyright": "MANOEUVRE",
             "featured": true,
             "hidden": false,
             "hero": "https://drive.google.com/thumbnail?id=1g5RoZmLYFuPZtn57J10sLmgqb6A617M8&sz=w2200",
@@ -718,7 +718,7 @@
             "title": "Hillstage Honorstige",
             "category": "Customer Experience",
             "year": "2026",
-            "copyright": "Manoeuvre",
+            "copyright": "MANOEUVRE",
             "featured": true,
             "hidden": false,
             "hero": "https://drive.google.com/thumbnail?id=1V0loNX7Biu1Ps-qzL6bhY2V_4ifRdPK_&sz=w2200",
@@ -864,7 +864,7 @@
             "title": "Kia UMC",
             "category": "Customer Experience",
             "year": "2025",
-            "copyright": "Manoeuvre",
+            "copyright": "MANOEUVRE",
             "featured": false,
             "hidden": true,
             "hero": "https://drive.google.com/thumbnail?id=1CR6u8NsRslYDVZrzjHWU8onpf2YkmX9a&sz=w2200",
@@ -1494,18 +1494,7 @@
         }
 
         function updateDocumentTitle() {
-            if (state.route === 'about') {
-                document.title = 'About — MNVR';
-                return;
-            }
-            if (state.route === 'detail' && state.currentProjectId) {
-                const project = PROJECTS.find(p => p.id === state.currentProjectId);
-                if (project) {
-                    document.title = `${project.title} — MNVR`;
-                    return;
-                }
-            }
-            document.title = 'MNVR — Manoeuvre';
+            document.title = 'MANOEUVRE';
         }
 
         function navigateTo(route, projectId = null) {
@@ -2081,7 +2070,7 @@
                                     국내외 프로젝트의 전략 수립부터 현장 구현까지 브랜드의 가치를 완성도 높은 공간 언어로 풀어냅니다.
                                 </p>
                                 <p class="mt-5 text-[13px] leading-[1.78] text-secondary">
-                                    Manoeuvre is a creative studio encompassing exhibition planning, brand experience, and spatial design.<br class="hidden md:inline" />
+                                    MANOEUVRE is a creative studio encompassing exhibition planning, brand experience, and spatial design.<br class="hidden md:inline" />
                                     From strategy to on-site realization locally and globally, we translate brand value into a refined spatial language.
                                 </p>
                             </div>
