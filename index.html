@@ -68,7 +68,7 @@
             animation: viewFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
         @keyframes viewFade {
-            from { opacity: 0; transform: translateY(6px); }
+            from { opacity: 0.01; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -96,8 +96,8 @@
             <button onclick="navigateTo('projects')" class="py-1.5" aria-label="MANOEUVRE (MNVR) Home">
                 <img
                     id="gnb-logo-img"
-                    src="https://drive.google.com/thumbnail?id=1n_SWIdWpc4LC-l8tOkImwvf7Z-P8Pem-&sz=w1000"
-                    data-fallback="https://lh3.googleusercontent.com/d/1n_SWIdWpc4LC-l8tOkImwvf7Z-P8Pem-=w1000"
+                    src="https://lh3.googleusercontent.com/d/1n_SWIdWpc4LC-l8tOkImwvf7Z-P8Pem-=w1000"
+                    data-fb1="https://drive.google.com/thumbnail?id=1n_SWIdWpc4LC-l8tOkImwvf7Z-P8Pem-&sz=w1000"
                     referrerpolicy="no-referrer"
                     alt="MNVR"
                     class="h-[24px] w-auto block object-contain select-none"
@@ -179,6 +179,39 @@
         "email": "mnvradmin@mnvr.co.kr",
         "instagram": "https://www.instagram.com/mnvr.official/",
         "licenseKr": "전문건설업 — 실내건축공사업",
+        "aboutBlocks": [
+            {
+                "count": 3,
+                "images": [
+                    "https://drive.google.com/thumbnail?id=1R14jZAm2uvyKOkXiQP-ctAL9yepGDzWY&sz=w2200",
+                    "https://drive.google.com/thumbnail?id=1cfpT131KXtptUrwCzONBwPZOIdPZyvMw&sz=w2200",
+                    "https://drive.google.com/thumbnail?id=1THlpCmk4rHqZlkbZSq5Nnv5_EoUa5xg0&sz=w2200"
+                ],
+                "layout": "left-tall"
+            },
+            {
+                "count": 3,
+                "images": [
+                    "https://drive.google.com/thumbnail?id=1IaDzmjZOuHAZvXj-YlhXnjV93XgRHDez&sz=w2200",
+                    "https://drive.google.com/thumbnail?id=1mvgKp-u47qdwz-LDVUtQ9zCJ7ExlhqCj&sz=w2200",
+                    "https://drive.google.com/thumbnail?id=1Maya8Xe46i1x77pFhLcZuUrFFwM5PCnn&sz=w2200"
+                ],
+                "layout": "left-tall"
+            },
+            {
+                "count": 1,
+                "images": [
+                    "https://drive.google.com/thumbnail?id=1a7v3ViBdq6O2j-eplkyZPDgdQlOp3e_u&sz=w2200"
+                ]
+            },
+            {
+                "count": 2,
+                "images": [
+                    "https://drive.google.com/thumbnail?id=130PU2iM4_lGDZngO8aMHc66FypDNPgfE&sz=w2200",
+                    "https://drive.google.com/thumbnail?id=15NHTOuuZverghwiXVqILkFqsyoAg-BJ-&sz=w2200"
+                ]
+            }
+        ],
         "teams": [
             "공간기획전략팀",
             "디자인·설계팀",
@@ -2051,39 +2084,74 @@
         }
 
         /* =========================================================================
-           GOOGLE DRIVE IMAGE LOADER
-           Supports Drive sharing links (/file/d/ID/view), thumbnail URLs, or raw IDs
+           GOOGLE DRIVE IMAGE LOADER (MOBILE_SAFE_DRIVE_LOADER_V2)
+           - Uses stateless googleusercontent CDN first (avoids iOS Safari ITP & In-App Browser 302 cookie blocks)
+           - Multi-stage automatic fallback (CDN -> Drive Thumbnail -> w800 -> uc?export=view)
+           - Responsive size scaling on mobile screens (<768px) to prevent memory/network throttling
            ========================================================================= */
+        const TRANSPARENT_PIXEL_URI = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
+        function getEffectiveDriveSize(requestedSize = 'w2200') {
+            const isMobileViewport = typeof window !== 'undefined' && window.innerWidth > 0 && window.innerWidth < 768;
+            if (!isMobileViewport) return requestedSize;
+            if (requestedSize === 'w2200') return 'w1200';
+            if (requestedSize === 'w1200') return 'w800';
+            return requestedSize;
+        }
+
         function resolveDriveUrls(urlOrId, size = 'w2200') {
             const raw = String(urlOrId || '').trim();
             const idMatch = raw.match(/\/d\/([a-zA-Z0-9_-]+)/)
                 || raw.match(/[?&]id=([a-zA-Z0-9_-]+)/)
                 || raw.match(/^([a-zA-Z0-9_-]{20,})$/);
 
-            if (!idMatch) return { primary: raw, fallback: '' };
+            if (!idMatch) {
+                return { primary: raw, fb1: '', fb2: '', fb3: '' };
+            }
 
             const id = idMatch[1];
+            const effSize = getEffectiveDriveSize(size);
             return {
-                primary: `https://drive.google.com/thumbnail?id=${id}&sz=${size}`,
-                fallback: `https://lh3.googleusercontent.com/d/${id}=${size}`
+                primary: `https://lh3.googleusercontent.com/d/${id}=${effSize}`,
+                fb1: `https://drive.google.com/thumbnail?id=${id}&sz=${effSize}`,
+                fb2: effSize !== 'w800' ? `https://drive.google.com/thumbnail?id=${id}&sz=w800` : '',
+                fb3: `https://drive.google.com/uc?export=view&id=${id}`
             };
         }
 
         function createPlaceholderUri(label) {
             const safeLabel = escapeHtml(label || 'Image');
             const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
-                <rect width="1200" height="900" fill="#FFFFFF"/>
-                <rect x="0.5" y="0.5" width="1199" height="899" fill="none" stroke="#E5E5E5" stroke-width="1"/>
-                <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#999999" font-family="Pretendard, sans-serif" font-size="14">${safeLabel}</text>
+                <rect width="1200" height="900" fill="#F7F7F7"/>
+                <rect x="2" y="2" width="1196" height="896" fill="none" stroke="#E0E0E0" stroke-width="4"/>
+                <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#888888" font-family="Pretendard, -apple-system, sans-serif" font-size="28">${safeLabel}</text>
             </svg>`;
             return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
         }
 
         function handleImgError(img) {
+            if (img.dataset.deferredSrc) return;
+
             if (img.dataset.fallback) {
-                img.src = img.dataset.fallback;
+                const legacyFb = img.dataset.fallback;
                 delete img.dataset.fallback;
-                return;
+                if (legacyFb && legacyFb !== img.src) {
+                    img.src = legacyFb;
+                    return;
+                }
+            }
+
+            const fallbackKeys = ['fb1', 'fb2', 'fb3'];
+            for (let i = 0; i < fallbackKeys.length; i++) {
+                const key = fallbackKeys[i];
+                if (img.dataset[key]) {
+                    const nextUrl = img.dataset[key];
+                    delete img.dataset[key];
+                    if (nextUrl && nextUrl !== img.src) {
+                        img.src = nextUrl;
+                        return;
+                    }
+                }
             }
 
             img.onerror = null;
@@ -2098,16 +2166,22 @@
             img.src = createPlaceholderUri(img.alt);
         }
 
-        function renderDriveImg({ src, alt = '', className = '', lazy = false, size = 'w2200' }) {
-            const { primary, fallback } = resolveDriveUrls(src, size);
+        function renderDriveImg({ src, alt = '', className = '', lazy = false, size = 'w2200', deferLoad = false, extraAttrs = '' }) {
+            const { primary, fb1, fb2, fb3 } = resolveDriveUrls(src, size);
             const safeAlt = escapeHtml(alt);
+            const activeSrc = deferLoad ? TRANSPARENT_PIXEL_URI : primary;
 
             return `<img
-                src="${escapeHtml(primary)}"
-                ${fallback ? `data-fallback="${escapeHtml(fallback)}"` : ''}
+                src="${escapeHtml(activeSrc)}"
+                ${deferLoad ? `data-deferred-src="${escapeHtml(primary)}"` : ''}
+                ${fb1 ? `data-fb1="${escapeHtml(fb1)}"` : ''}
+                ${fb2 ? `data-fb2="${escapeHtml(fb2)}"` : ''}
+                ${fb3 ? `data-fb3="${escapeHtml(fb3)}"` : ''}
                 referrerpolicy="no-referrer"
+                decoding="async"
                 alt="${safeAlt}"
-                ${lazy ? 'loading="lazy"' : ''}
+                ${!deferLoad && lazy ? 'loading="lazy"' : ''}
+                ${extraAttrs}
                 onerror="handleImgError(this)"
                 class="${className}"
             />`;
@@ -2289,6 +2363,36 @@
             }, HERO_SLIDE_INTERVAL_MS);
         }
 
+        function hydrateFeaturedSlideWindow(centerRealIdx) {
+            const track = document.getElementById('featured-track');
+            if (!track) return;
+            const slides = getFeaturedSlides();
+            const total = slides.length;
+            if (total <= 1) {
+                track.querySelectorAll('img[data-deferred-src]').forEach(img => {
+                    img.src = img.dataset.deferredSrc;
+                    delete img.dataset.deferredSrc;
+                });
+                return;
+            }
+
+            const activeTrackIndices = new Set();
+            for (let offset = -2; offset <= 2; offset++) {
+                const realIdx = ((centerRealIdx + offset) % total + total) % total;
+                activeTrackIndices.add(realIdx + 1); // +1 because track index 0 is lastClone
+                if (realIdx === 0) activeTrackIndices.add(total + 1); // firstClone
+                if (realIdx === total - 1) activeTrackIndices.add(0); // lastClone
+            }
+
+            track.querySelectorAll('img[data-deferred-src]').forEach(img => {
+                const tIdx = Number(img.dataset.trackIdx);
+                if (activeTrackIndices.has(tIdx)) {
+                    img.src = img.dataset.deferredSrc;
+                    delete img.dataset.deferredSrc;
+                }
+            });
+        }
+
         function cycleFeatured(direction, { isAuto = false } = {}) {
             const slides = getFeaturedSlides();
             const total = slides.length;
@@ -2317,6 +2421,8 @@
             const step = direction >= 0 ? 1 : -1;
             heroSlider.trackPos += step;
             state.featuredIndex = (state.featuredIndex + step + total) % total;
+
+            hydrateFeaturedSlideWindow(state.featuredIndex);
 
             void track.offsetWidth;
             track.style.transition = `transform ${HERO_SLIDE_DURATION_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`;
@@ -2349,6 +2455,7 @@
             const root = document.getElementById('app-root');
             if (state.route === 'projects') {
                 root.innerHTML = getProjectsMainTemplate();
+                hydrateFeaturedSlideWindow(state.featuredIndex);
                 startHeroAutoSlide();
             } else if (state.route === 'detail') {
                 root.innerHTML = getDetailTemplate(state.currentProjectId);
@@ -2403,16 +2510,18 @@
             `;
         }
 
-        function renderFeaturedSlideItem(slide, { isClone = false } = {}) {
+        function renderFeaturedSlideItem(slide, { isClone = false, trackIndex = 0, immediate = true } = {}) {
             return `
                 <div
                     onclick="navigateTo('detail', '${escapeHtml(slide.id)}')"
                     ${isClone ? 'aria-hidden="true"' : ''}
-                    class="w-full h-full shrink-0 overflow-hidden cursor-pointer"
+                    class="w-full h-full shrink-0 overflow-hidden cursor-pointer bg-ink/[0.02]"
                 >
                     ${renderDriveImg({
                         src: slide.hero,
                         alt: slide.title,
+                        deferLoad: !immediate,
+                        extraAttrs: `data-track-idx="${trackIndex}"`,
                         className: 'w-full h-full object-cover block transition-transform duration-1000 ease-out group-hover:scale-[1.018]'
                     })}
                 </div>
@@ -2447,31 +2556,49 @@
                 state.featuredIndex = 0;
             }
 
+            const total = slides.length;
             const current = slides[state.featuredIndex];
-            const hasMultiple = slides.length > 1;
+            const hasMultiple = total > 1;
 
             let trackMarkup = '';
             let initialOffsetPercent = 0;
 
             if (hasMultiple) {
                 const firstClone = slides[0];
-                const lastClone = slides[slides.length - 1];
+                const lastClone = slides[total - 1];
                 heroSlider.trackPos = state.featuredIndex + 1;
                 initialOffsetPercent = heroSlider.trackPos * 100;
 
+                const immediateRealSet = new Set();
+                for (let offset = -1; offset <= 1; offset++) {
+                    immediateRealSet.add(((state.featuredIndex + offset) % total + total) % total);
+                }
+
                 trackMarkup = [
-                    renderFeaturedSlideItem(lastClone, { isClone: true }),
-                    ...slides.map(slide => renderFeaturedSlideItem(slide)),
-                    renderFeaturedSlideItem(firstClone, { isClone: true })
+                    renderFeaturedSlideItem(lastClone, {
+                        isClone: true,
+                        trackIndex: 0,
+                        immediate: immediateRealSet.has(total - 1)
+                    }),
+                    ...slides.map((slide, idx) => renderFeaturedSlideItem(slide, {
+                        isClone: false,
+                        trackIndex: idx + 1,
+                        immediate: immediateRealSet.has(idx)
+                    })),
+                    renderFeaturedSlideItem(firstClone, {
+                        isClone: true,
+                        trackIndex: total + 1,
+                        immediate: immediateRealSet.has(0)
+                    })
                 ].join('');
             } else {
                 heroSlider.trackPos = 0;
-                trackMarkup = renderFeaturedSlideItem(current);
+                trackMarkup = renderFeaturedSlideItem(current, { trackIndex: 0, immediate: true });
             }
 
             return `
                 <div class="w-full">
-                    <div class="relative group w-full aspect-[16/9] md:aspect-[21/9] overflow-hidden">
+                    <div class="relative group w-full aspect-[16/9] md:aspect-[21/9] overflow-hidden bg-ink/[0.02]">
                         <div
                             id="featured-track"
                             class="flex w-full h-full will-change-transform"
@@ -2536,18 +2663,18 @@
                 `;
             }
 
-            return filtered.map(project => {
+            return filtered.map((project, idx) => {
                 const brandText = String(
                     (project.specs && (project.specs.Brand || project.specs.brand)) || project.brand || ''
                 ).trim();
 
                 return `
-                    <article onclick="navigateTo('detail', '${escapeHtml(project.id)}')" class="relative aspect-square overflow-hidden cursor-pointer group">
+                    <article onclick="navigateTo('detail', '${escapeHtml(project.id)}')" class="relative aspect-square overflow-hidden cursor-pointer group bg-ink/[0.02]">
                         ${renderDriveImg({
                             src: project.thumb,
                             alt: project.title,
                             size: 'w1200',
-                            lazy: true,
+                            lazy: idx >= 6,
                             className: 'w-full h-full object-cover block transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]'
                         })}
                         <div class="absolute inset-0 bg-ink/0 group-hover:bg-ink/45 transition-colors duration-300 flex flex-col justify-end p-4">
@@ -2562,7 +2689,7 @@
         }
 
         // 2. PROJECT DETAIL VIEW
-        function renderGalleryBlock(block, altText) {
+        function renderGalleryBlock(block, altText, blockIdx = 0) {
             if (!block) return '';
 
             if (Array.isArray(block)) {
@@ -2574,6 +2701,7 @@
             }
 
             const blockType = String(block.type || 'normal1').toLowerCase();
+            const shouldLazy = blockIdx > 0;
 
             // left + right: 1200*1800 세로형 (2:3) × 2개
             if (blockType === 'split' || blockType === 'left+right') {
@@ -2585,12 +2713,12 @@
                 return `
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-20 lg:gap-[104px]">
                         ${pair.map(imgUrl => `
-                            <div class="w-full aspect-[2/3] overflow-hidden">
+                            <div class="w-full aspect-[2/3] overflow-hidden bg-ink/[0.02]">
                                 ${renderDriveImg({
                                     src: imgUrl,
                                     alt: altText,
                                     size: 'w2200',
-                                    lazy: true,
+                                    lazy: shouldLazy,
                                     className: 'w-full h-full object-cover block'
                                 })}
                             </div>
@@ -2605,12 +2733,12 @@
             // 일반 2: 1800*1800 정방형 고정 (1:1) — 모바일 전체 폭, 태블릿·PC(md 이상)에서 전체 폭의 2/3 가운데 정렬
             if (blockType === 'normal2' || blockType === '일반2' || blockType === 'square') {
                 return `
-                    <div class="w-full md:w-2/3 mx-auto aspect-square overflow-hidden">
+                    <div class="w-full md:w-2/3 mx-auto aspect-square overflow-hidden bg-ink/[0.02]">
                         ${renderDriveImg({
                             src,
                             alt: altText,
                             size: 'w2200',
-                            lazy: true,
+                            lazy: shouldLazy,
                             className: 'w-full h-full object-cover block'
                         })}
                     </div>
@@ -2620,12 +2748,12 @@
             // 일반 3: 가로 자유 / 세로 1800 고정 — 비율 자유, 태블릿·PC(md 이상)에서 일반 2와 웹상 가로 길이 동일(w-2/3 가운데 정렬)
             if (blockType === 'normal3' || blockType === '일반3') {
                 return `
-                    <div class="w-full md:w-2/3 mx-auto overflow-hidden">
+                    <div class="w-full md:w-2/3 mx-auto overflow-hidden bg-ink/[0.02]">
                         ${renderDriveImg({
                             src,
                             alt: altText,
                             size: 'w2200',
-                            lazy: true,
+                            lazy: shouldLazy,
                             className: 'w-full h-auto block'
                         })}
                     </div>
@@ -2634,12 +2762,12 @@
 
             // 일반 1 (기본): 가로 1800 고정 / 세로 자유 — 비율 고정 없이 전체 폭(w-full) 유지, 원본 비례대로 세로 자동 조절
             return `
-                <div class="w-full overflow-hidden">
+                <div class="w-full overflow-hidden bg-ink/[0.02]">
                     ${renderDriveImg({
                         src,
                         alt: altText,
                         size: 'w2200',
-                        lazy: true,
+                        lazy: shouldLazy,
                         className: 'w-full h-auto block'
                     })}
                 </div>
@@ -2709,7 +2837,7 @@
                         </button>
                     </div>
 
-                    <div class="w-full aspect-[16/9] md:aspect-[21/10] overflow-hidden mb-10 md:mb-12">
+                    <div class="w-full aspect-[16/9] md:aspect-[21/10] overflow-hidden mb-10 md:mb-12 bg-ink/[0.02]">
                         ${renderDriveImg({
                             src: project.hero,
                             alt: project.title,
@@ -2739,7 +2867,7 @@
                     </section>
 
                     <section class="space-y-16 md:space-y-20 lg:space-y-[104px]">
-                        ${galleryBlocks.map(block => renderGalleryBlock(block, project.title)).join('')}
+                        ${galleryBlocks.map((block, bIdx) => renderGalleryBlock(block, project.title, bIdx)).join('')}
                     </section>
 
                     <nav class="mt-24 md:mt-32 flex items-center ${hasMultipleProjects ? 'justify-between' : 'justify-center'} text-[12px] font-normal">
@@ -2761,61 +2889,358 @@
             `;
         }
 
-        // 3. ABOUT VIEW
+        // 3. ABOUT VIEW (MOBILE-SAFE RATIO WRAPPER + 4 THREE-IMAGE LAYOUTS)
+        const VALID_THREE_IMG_LAYOUTS = ['left-tall', 'right-tall', 'top-wide', 'bottom-wide'];
+
+        function normalizeThreeImgLayoutKey(rawLayout) {
+            const key = String(rawLayout || '').trim().toLowerCase();
+            return VALID_THREE_IMG_LAYOUTS.includes(key) ? key : 'left-tall';
+        }
+
+        function getNormalizedAboutBlocks() {
+            if (Array.isArray(STUDIO_INFO.aboutBlocks) && STUDIO_INFO.aboutBlocks.length > 0) {
+                return STUDIO_INFO.aboutBlocks
+                    .map(block => {
+                        if (!block || typeof block !== 'object') return null;
+                        const rawImgs = Array.isArray(block.images) ? block.images : [];
+                        const requestedCount = [1, 2, 3].includes(Number(block.count))
+                            ? Number(block.count)
+                            : Math.min(3, Math.max(1, rawImgs.length));
+                        const validImgs = rawImgs
+                            .slice(0, requestedCount)
+                            .map(src => String(src || '').trim())
+                            .filter(Boolean);
+                        if (validImgs.length === 0) return null;
+                        const finalCount = Math.min(requestedCount, validImgs.length);
+                        return {
+                            count: finalCount,
+                            layout: finalCount === 3 ? normalizeThreeImgLayoutKey(block.layout) : '',
+                            images: validImgs
+                        };
+                    })
+                    .filter(Boolean);
+            }
+
+            // Backward compatibility for legacy flat aboutImages / aboutImage
+            const rawLegacy = Array.isArray(STUDIO_INFO.aboutImages)
+                ? STUDIO_INFO.aboutImages
+                : (STUDIO_INFO.aboutImage ? [STUDIO_INFO.aboutImage] : []);
+            const validLegacy = rawLegacy
+                .map(src => String(src || '').trim())
+                .filter(Boolean);
+            if (validLegacy.length === 0) return [];
+
+            const migrated = [];
+            if (validLegacy.length <= 3) {
+                migrated.push({
+                    count: validLegacy.length,
+                    layout: validLegacy.length === 3 ? 'left-tall' : '',
+                    images: validLegacy
+                });
+            } else {
+                migrated.push({ count: 3, layout: 'left-tall', images: validLegacy.slice(0, 3) });
+                for (let i = 3; i < validLegacy.length; i += 2) {
+                    const chunk = validLegacy.slice(i, i + 2);
+                    migrated.push({
+                        count: chunk.length,
+                        layout: chunk.length === 3 ? 'left-tall' : '',
+                        images: chunk
+                    });
+                }
+            }
+            return migrated;
+        }
+
+        function renderSingleAboutBlock(block, blockIdx) {
+            const count = block.count;
+            const imgs = block.images;
+            // Eagerly load the first 2 blocks on mobile/desktop so above-the-fold photos never wait on scroll
+            const shouldLazy = blockIdx > 1;
+
+            // 1개 블록: 원본 이미지 비율에 따라 높이 자동 변형
+            if (count === 1) {
+                return `
+                    <div class="about-collage-block w-full overflow-hidden bg-ink/[0.02]">
+                        ${renderDriveImg({
+                            src: imgs[0],
+                            alt: `MANOEUVRE Studio ${blockIdx + 1}-1`,
+                            size: 'w2200',
+                            lazy: shouldLazy,
+                            className: 'w-full h-auto block'
+                        })}
+                    </div>
+                `;
+            }
+
+            // 2개 블록: 세로형 / 세로형 (padding-bottom: 80% 고정 비율 래퍼로 iOS Safari 높이 0 붕괴 완벽 방지)
+            if (count === 2) {
+                return `
+                    <div class="about-collage-block about-ratio-5-4 relative w-full" style="padding-bottom: 80%;">
+                        <div class="absolute inset-0 grid grid-cols-2 grid-rows-1 gap-2.5 md:gap-3">
+                            ${imgs.slice(0, 2).map((src, idx) => `
+                                <div class="relative w-full h-full overflow-hidden bg-ink/[0.02]">
+                                    ${renderDriveImg({
+                                        src,
+                                        alt: `MANOEUVRE Studio ${blockIdx + 1}-${idx + 1}`,
+                                        size: 'w2200',
+                                        lazy: shouldLazy,
+                                        className: 'w-full h-full object-cover block'
+                                    })}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            const layout = normalizeThreeImgLayoutKey(block.layout);
+
+            // 3개 블록 타입 B (right-tall): 좌측 정방형+정방형 / 우측 세로형
+            if (layout === 'right-tall') {
+                return `
+                    <div data-about-3layout="right-tall" class="about-collage-block about-ratio-5-4 relative w-full" style="padding-bottom: 80%;">
+                        <div class="absolute inset-0 grid grid-cols-2 grid-rows-2 gap-2.5 md:gap-3">
+                            <div class="relative w-full h-full overflow-hidden bg-ink/[0.02]">
+                                ${renderDriveImg({
+                                    src: imgs[0],
+                                    alt: `MANOEUVRE Studio ${blockIdx + 1}-1`,
+                                    size: 'w2200',
+                                    lazy: shouldLazy,
+                                    className: 'w-full h-full object-cover block'
+                                })}
+                            </div>
+                            <div class="row-span-2 relative w-full h-full overflow-hidden bg-ink/[0.02]">
+                                ${renderDriveImg({
+                                    src: imgs[2],
+                                    alt: `MANOEUVRE Studio ${blockIdx + 1}-3`,
+                                    size: 'w2200',
+                                    lazy: shouldLazy,
+                                    className: 'w-full h-full object-cover block'
+                                })}
+                            </div>
+                            <div class="relative w-full h-full overflow-hidden bg-ink/[0.02]">
+                                ${renderDriveImg({
+                                    src: imgs[1],
+                                    alt: `MANOEUVRE Studio ${blockIdx + 1}-2`,
+                                    size: 'w2200',
+                                    lazy: shouldLazy,
+                                    className: 'w-full h-full object-cover block'
+                                })}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 3개 블록 타입 C (top-wide): 상단 와이드 가로형 / 하단 좌·우 2분할
+            if (layout === 'top-wide') {
+                return `
+                    <div data-about-3layout="top-wide" class="about-collage-block about-ratio-5-4 relative w-full" style="padding-bottom: 80%;">
+                        <div class="absolute inset-0 grid grid-cols-2 grid-rows-2 gap-2.5 md:gap-3">
+                            <div class="col-span-2 relative w-full h-full overflow-hidden bg-ink/[0.02]">
+                                ${renderDriveImg({
+                                    src: imgs[0],
+                                    alt: `MANOEUVRE Studio ${blockIdx + 1}-1`,
+                                    size: 'w2200',
+                                    lazy: shouldLazy,
+                                    className: 'w-full h-full object-cover block'
+                                })}
+                            </div>
+                            <div class="relative w-full h-full overflow-hidden bg-ink/[0.02]">
+                                ${renderDriveImg({
+                                    src: imgs[1],
+                                    alt: `MANOEUVRE Studio ${blockIdx + 1}-2`,
+                                    size: 'w2200',
+                                    lazy: shouldLazy,
+                                    className: 'w-full h-full object-cover block'
+                                })}
+                            </div>
+                            <div class="relative w-full h-full overflow-hidden bg-ink/[0.02]">
+                                ${renderDriveImg({
+                                    src: imgs[2],
+                                    alt: `MANOEUVRE Studio ${blockIdx + 1}-3`,
+                                    size: 'w2200',
+                                    lazy: shouldLazy,
+                                    className: 'w-full h-full object-cover block'
+                                })}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 3개 블록 타입 D (bottom-wide): 상단 좌·우 2분할 / 하단 와이드 가로형
+            if (layout === 'bottom-wide') {
+                return `
+                    <div data-about-3layout="bottom-wide" class="about-collage-block about-ratio-5-4 relative w-full" style="padding-bottom: 80%;">
+                        <div class="absolute inset-0 grid grid-cols-2 grid-rows-2 gap-2.5 md:gap-3">
+                            <div class="relative w-full h-full overflow-hidden bg-ink/[0.02]">
+                                ${renderDriveImg({
+                                    src: imgs[0],
+                                    alt: `MANOEUVRE Studio ${blockIdx + 1}-1`,
+                                    size: 'w2200',
+                                    lazy: shouldLazy,
+                                    className: 'w-full h-full object-cover block'
+                                })}
+                            </div>
+                            <div class="relative w-full h-full overflow-hidden bg-ink/[0.02]">
+                                ${renderDriveImg({
+                                    src: imgs[1],
+                                    alt: `MANOEUVRE Studio ${blockIdx + 1}-2`,
+                                    size: 'w2200',
+                                    lazy: shouldLazy,
+                                    className: 'w-full h-full object-cover block'
+                                })}
+                            </div>
+                            <div class="col-span-2 relative w-full h-full overflow-hidden bg-ink/[0.02]">
+                                ${renderDriveImg({
+                                    src: imgs[2],
+                                    alt: `MANOEUVRE Studio ${blockIdx + 1}-3`,
+                                    size: 'w2200',
+                                    lazy: shouldLazy,
+                                    className: 'w-full h-full object-cover block'
+                                })}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 3개 블록 타입 A (기본값 left-tall): 좌측 세로형 / 우측 정방형+정방형
+            return `
+                <div data-about-3layout="left-tall" class="about-collage-block about-ratio-5-4 relative w-full" style="padding-bottom: 80%;">
+                    <div class="absolute inset-0 grid grid-cols-2 grid-rows-2 gap-2.5 md:gap-3">
+                        <div class="row-span-2 relative w-full h-full overflow-hidden bg-ink/[0.02]">
+                            ${renderDriveImg({
+                                src: imgs[0],
+                                alt: `MANOEUVRE Studio ${blockIdx + 1}-1`,
+                                size: 'w2200',
+                                lazy: shouldLazy,
+                                className: 'w-full h-full object-cover block'
+                            })}
+                        </div>
+                        <div class="relative w-full h-full overflow-hidden bg-ink/[0.02]">
+                            ${renderDriveImg({
+                                src: imgs[1],
+                                alt: `MANOEUVRE Studio ${blockIdx + 1}-2`,
+                                size: 'w2200',
+                                lazy: shouldLazy,
+                                className: 'w-full h-full object-cover block'
+                            })}
+                        </div>
+                        <div class="relative w-full h-full overflow-hidden bg-ink/[0.02]">
+                            ${renderDriveImg({
+                                src: imgs[2],
+                                alt: `MANOEUVRE Studio ${blockIdx + 1}-3`,
+                                size: 'w2200',
+                                lazy: shouldLazy,
+                                className: 'w-full h-full object-cover block'
+                            })}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAboutPhotoCollage(aboutBlocks) {
+            if (!Array.isArray(aboutBlocks) || aboutBlocks.length === 0) return '';
+            return `
+                <div class="about-blocks-stack w-full space-y-2.5 md:space-y-3">
+                    ${aboutBlocks.map((block, bIdx) => renderSingleAboutBlock(block, bIdx)).join('')}
+                </div>
+            `;
+        }
+
         function getAboutTemplate() {
             const teams = Array.isArray(STUDIO_INFO.teams) ? STUDIO_INFO.teams : [];
+            const aboutBlocks = getNormalizedAboutBlocks();
+            const hasImages = aboutBlocks.length > 0;
+
+            const dictionaryMarkup = `
+                <div aria-label="Dictionary definition of manoeuvre">
+                    <h1 class="text-[15px] font-semibold tracking-[-0.015em] leading-[1.3] text-ink">
+                        manoeuvre
+                    </h1>
+                    <p class="mt-1 text-[11px] leading-[1.4] tracking-[0.01em] text-muted">
+                        <span class="italic text-secondary">Verb</span> • English(British)
+                    </p>
+                    <p class="mt-2 text-[12.5px] leading-[1.65] text-secondary font-normal">
+                        To do something in an effort to get an advantage or get out of a difficult situation
+                    </p>
+                </div>
+            `;
+
+            const textColumnMarkup = `
+                <div>
+                    <section>
+                        <p class="break-keep text-[14px] leading-[1.78] text-ink">
+                            매너브는 전시 기획과 브랜드 경험, 공간 디자인을 아우르는 크리에이티브 스튜디오입니다.
+                            국내외 프로젝트의 전략 수립부터 현장 구현까지 브랜드의 가치를 완성도 높은 공간 언어로 풀어냅니다.
+                        </p>
+                        <p class="mt-5 text-[13px] leading-[1.78] text-secondary">
+                            MANOEUVRE is a creative studio encompassing exhibition planning, brand experience, and spatial design.
+                            From strategy to on-site realization locally and globally, we translate brand value into a refined spatial language.
+                        </p>
+                    </section>
+
+                    <section class="${hasImages ? 'mt-11 md:mt-12' : 'mt-20 md:mt-24'}">
+                        <h2 class="text-[11px] uppercase tracking-wideNav text-muted mb-4">Studio</h2>
+                        <div class="text-[13.5px] leading-[1.7] text-ink mb-5">
+                            <p class="font-medium">${escapeHtml(STUDIO_INFO.companyKr || '')}</p>
+                            <p class="text-secondary">${escapeHtml(STUDIO_INFO.addressKr || '')}</p>
+                        </div>
+                        <div class="mb-4">
+                            <p class="text-[11px] text-muted mb-1">Email</p>
+                            <a href="mailto:${escapeHtml(STUDIO_INFO.email || '')}" class="text-[13.5px] text-ink hover:text-brand transition-colors">
+                                ${escapeHtml(STUDIO_INFO.email || '')}
+                            </a>
+                        </div>
+                        <div>
+                            <p class="text-[11px] text-muted mb-1">Instagram</p>
+                            <a href="${escapeHtml(STUDIO_INFO.instagram || '')}" target="_blank" rel="noopener noreferrer" class="text-[13.5px] text-ink hover:text-brand transition-colors break-all">
+                                ${escapeHtml(STUDIO_INFO.instagram || '')}
+                            </a>
+                        </div>
+                    </section>
+
+                    <section class="${hasImages ? 'mt-12 md:mt-14' : 'mt-16 md:mt-20'}">
+                        <h2 class="text-[11px] uppercase tracking-wideNav text-muted mb-4">Organization & License</h2>
+                        <ul class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13.5px] text-ink">
+                            ${teams.map(team => `<li>${escapeHtml(team)}</li>`).join('')}
+                        </ul>
+
+                        <div class="${hasImages ? 'mt-9 md:mt-10' : 'mt-12 md:mt-14'}">
+                            <p class="text-[11px] uppercase tracking-wideNav text-muted mb-2.5">License</p>
+                            <p class="text-[13.5px] text-ink">${escapeHtml(STUDIO_INFO.licenseKr || '')}</p>
+                        </div>
+                    </section>
+                </div>
+            `;
+
+            if (!hasImages) {
+                return `
+                    <article class="view-fade max-w-[1400px] mx-auto px-5 md:px-10 pt-14 md:pt-24 pb-16">
+                        <div class="w-[86%] sm:w-[80%] max-w-[544px] mx-auto">
+                            ${dictionaryMarkup}
+                            <div class="mt-12 md:mt-16">
+                                ${textColumnMarkup}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }
+
             return `
                 <article class="view-fade max-w-[1400px] mx-auto px-5 md:px-10 pt-14 md:pt-24 pb-16">
-                    <div class="max-w-[680px] mx-auto">
-                        <section>
-                            <h1 style="font-size: clamp(20px, 2.2vw, 27px);" class="font-bold tracking-[-0.025em] leading-[1.32] text-ink">
-                                “To do something in an effort to get an advantage,<br class="hidden sm:inline" />
-                                get out of a difficult situation.”
-                            </h1>
+                    ${dictionaryMarkup}
 
-                            <div class="mt-14 md:mt-[72px]">
-                                <p class="break-keep text-[14px] leading-[1.78] text-ink">
-                                    매너브는 전시 기획과 브랜드 경험, 공간 디자인을 아우르는 크리에이티브 스튜디오입니다.<br class="hidden md:inline" />
-                                    국내외 프로젝트의 전략 수립부터 현장 구현까지 브랜드의 가치를 완성도 높은 공간 언어로 풀어냅니다.
-                                </p>
-                                <p class="mt-5 text-[13px] leading-[1.78] text-secondary">
-                                    MANOEUVRE is a creative studio encompassing exhibition planning, brand experience, and spatial design.<br class="hidden md:inline" />
-                                    From strategy to on-site realization locally and globally, we translate brand value into a refined spatial language.
-                                </p>
-                            </div>
-                        </section>
-
-                        <section class="mt-24 md:mt-32">
-                            <h2 class="text-[11px] uppercase tracking-wideNav text-muted mb-5">Studio</h2>
-                            <div class="text-[13.5px] leading-[1.7] text-ink mb-6">
-                                <p class="font-medium">${escapeHtml(STUDIO_INFO.companyKr || '')}</p>
-                                <p class="text-secondary">${escapeHtml(STUDIO_INFO.addressKr || '')}</p>
-                            </div>
-                            <div class="mb-5">
-                                <p class="text-[11px] text-muted mb-1">Email</p>
-                                <a href="mailto:${escapeHtml(STUDIO_INFO.email || '')}" class="text-[13.5px] text-ink hover:text-brand transition-colors">
-                                    ${escapeHtml(STUDIO_INFO.email || '')}
-                                </a>
-                            </div>
-                            <div>
-                                <p class="text-[11px] text-muted mb-1">Instagram</p>
-                                <a href="${escapeHtml(STUDIO_INFO.instagram || '')}" target="_blank" rel="noopener noreferrer" class="text-[13.5px] text-ink hover:text-brand transition-colors break-all">
-                                    ${escapeHtml(STUDIO_INFO.instagram || '')}
-                                </a>
-                            </div>
-                        </section>
-
-                        <section class="mt-16 md:mt-20">
-                            <h2 class="text-[11px] uppercase tracking-wideNav text-muted mb-5">Organization & License</h2>
-                            <ul class="flex flex-wrap items-center gap-x-6 md:gap-x-7 gap-y-2 text-[13.5px] text-ink">
-                                ${teams.map(team => `<li>${escapeHtml(team)}</li>`).join('')}
-                            </ul>
-
-                            <div class="mt-12 md:mt-14">
-                                <p class="text-[11px] uppercase tracking-wideNav text-muted mb-4">License</p>
-                                <p class="text-[13.5px] text-ink">${escapeHtml(STUDIO_INFO.licenseKr || '')}</p>
-                            </div>
-                        </section>
+                    <div class="mt-9 md:mt-11 grid grid-cols-1 lg:grid-cols-[minmax(0,1.52fr)_minmax(0,1fr)] gap-10 lg:gap-10 xl:gap-12 items-start">
+                        <div class="w-full min-w-0">
+                            ${renderAboutPhotoCollage(aboutBlocks)}
+                        </div>
+                        <div class="lg:sticky lg:top-[93px]">
+                            ${textColumnMarkup}
+                        </div>
                     </div>
                 </article>
             `;
